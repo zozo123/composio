@@ -1193,19 +1193,19 @@ class ToolRouter(
         :param tools: Optional per-toolkit tool configuration. Key is toolkit slug,
                      value is ToolRouterToolsConfig which can be:
                      - List[str]: List of tool slugs (shorthand for enable).
-                       Example: ['GMAIL_SEND_EMAIL', 'GMAIL_SEARCH']
+                       Example: ['GMAIL_SEND_EMAIL', 'GMAIL_FETCH_EMAILS']
                      - ToolRouterToolsEnableConfig: Dict with 'enable' key.
                        Example: {'enable': ['GMAIL_SEND_EMAIL']}
                      - ToolRouterToolsDisableConfig: Dict with 'disable' key.
-                       Example: {'disable': ['GMAIL_DELETE_EMAIL']}
+                       Example: {'disable': ['GMAIL_DELETE_MESSAGE']}
                      - ToolRouterToolsTagsConfig: Dict with 'tags' key.
                        Tags can be a list (shorthand for enable) or object with enable/disable.
                        Example: {'tags': ['readOnlyHint', 'createHint']}
                        Example: {'tags': {'enable': ['readOnlyHint'], 'disable': ['destructiveHint']}}
                      Example: {
-                         'gmail': ['GMAIL_SEND_EMAIL', 'GMAIL_SEARCH'],
+                         'gmail': ['GMAIL_SEND_EMAIL', 'GMAIL_FETCH_EMAILS'],
                          'github': {'enable': ['GITHUB_CREATE_AN_ISSUE']},
-                         'slack': {'disable': ['SLACK_DELETE_MESSAGE']},
+                         'slack': {'disable': ['SLACK_DELETES_A_MESSAGE_FROM_A_CHAT']},
                          'linear': {'tags': ['readOnlyHint']}
                      }
                      Experimental: any dict can carry 'require_approval', the
@@ -1361,9 +1361,9 @@ class ToolRouter(
             session = tool_router.create(
                 user_id='user_123',
                 tools={
-                    'gmail': ['GMAIL_SEND_EMAIL', 'GMAIL_SEARCH'],  # List shorthand
+                    'gmail': ['GMAIL_SEND_EMAIL', 'GMAIL_FETCH_EMAILS'],  # List shorthand
                     'github': {'enable': ['GITHUB_CREATE_AN_ISSUE']},  # Explicit enable
-                    'slack': {'disable': ['SLACK_DELETE_MESSAGE']},  # Explicit disable
+                    'slack': {'disable': ['SLACK_DELETES_A_MESSAGE_FROM_A_CHAT']},  # Explicit disable
                 }
             )
 

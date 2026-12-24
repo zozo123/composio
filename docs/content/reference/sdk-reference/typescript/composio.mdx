@@ -165,10 +165,10 @@ export default {
     const composio = new Composio({ apiKey: env.COMPOSIO_API_KEY });
 
     // Do your work...
-    const result = await composio.tools.execute('GITHUB_GET_REPOS', {
+    const result = await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
       userId: 'user_123',
       version: '20250909_00',
-      arguments: { owner: 'composio' },
+      arguments: { org: 'composio' },
     });
 
     // Ensure telemetry flushes before worker terminates

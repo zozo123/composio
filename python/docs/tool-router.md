@@ -135,10 +135,10 @@ session = composio.tool_router.create(
         'gmail': ['GMAIL_FETCH_EMAILS', 'GMAIL_SEND_EMAIL'],
         
         # Explicit enable configuration
-        'github': {'enable': ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_ISSUES']},
+        'github': {'enable': ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORY_ISSUES']},
         
         # Explicit disable configuration
-        'slack': {'disable': ['SLACK_DELETE_MESSAGE']},
+        'slack': {'disable': ['SLACK_DELETES_A_MESSAGE_FROM_A_CHAT']},
         
         # Filter by behavior tags (readOnlyHint, destructiveHint, createHint, updateHint)
         'linear': {'tags': ['readOnlyHint', 'createHint']}
@@ -752,7 +752,7 @@ ToolRouterToolsTagsConfig = TypedDict('ToolRouterToolsTagsConfig', {
 ToolRouterToolsConfig = Union[
     List[str],                          # ['GMAIL_SEND_EMAIL', 'GMAIL_FETCH_EMAILS']
     ToolRouterToolsEnableConfig,        # {'enable': ['GMAIL_SEND_EMAIL']}
-    ToolRouterToolsDisableConfig,       # {'disable': ['GMAIL_DELETE_EMAIL']}
+    ToolRouterToolsDisableConfig,       # {'disable': ['GMAIL_DELETE_MESSAGE']}
     ToolRouterToolsTagsConfig           # {'tags': ['readOnlyHint']}
 ]
 

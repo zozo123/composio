@@ -58,7 +58,7 @@ const tools = await composio.tools.get('default', {
 });
 
 // The tools are already formatted for OpenAI
-console.log(tools[0]); // { type: 'function', function: { name: 'GITHUB_GET_REPO', ... } }
+console.log(tools[0]); // { type: 'function', function: { name: 'GITHUB_GET_A_REPOSITORY', ... } }
 
 // Use the tools with OpenAI
 const completion = await openai.chat.completions.create({
@@ -209,7 +209,7 @@ const tools = await composio.tools.get(
     // Transform results after execution
     afterExecute: ({ toolSlug, toolkitSlug, result }) => {
       // Format the result data for better presentation
-      if (result.successful && toolSlug === 'GITHUB_GET_REPO') {
+      if (result.successful && toolSlug === 'GITHUB_GET_A_REPOSITORY') {
         result.data = {
           name: result.data.name,
           description: result.data.description,

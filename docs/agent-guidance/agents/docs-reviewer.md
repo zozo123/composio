@@ -79,12 +79,12 @@ Be specific and actionable:
 **Fix**:
 \`\`\`typescript
 // Before
-const result = await composio.tools.execute('GITHUB_STAR_REPO', { repo: 'composio' });
+const result = await composio.tools.execute('GITHUB_STAR_A_REPOSITORY_FOR_THE_AUTHENTICATED_USER', { owner: 'composiohq', repo: 'composio' });
 
 // After
-const result = await composio.tools.execute('GITHUB_STAR_REPO', {
+const result = await composio.tools.execute('GITHUB_STAR_A_REPOSITORY_FOR_THE_AUTHENTICATED_USER', {
   userId: 'user_123',
-  arguments: { repo: 'composio' }
+  arguments: { owner: 'composiohq', repo: 'composio' }
 });
 \`\`\`
 ```

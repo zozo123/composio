@@ -660,7 +660,7 @@ export class Tools<
    *
    * // Get specific tools by slug
    * const specificTools = await composio.tools.getRawComposioTools({
-   *   tools: ['GITHUB_GET_REPOS', 'HACKERNEWS_GET_USER']
+   *   tools: ['GITHUB_LIST_REPOSITORIES', 'HACKERNEWS_GET_USER']
    * });
    *
    * // Get tools with schema transformation
@@ -872,7 +872,7 @@ export class Tools<
    * Tool Router session, then use `session.tools()`, `session.localTools()`, or
    * `session.execute()`.
    *
-   * @param {string} slug - The unique identifier of the tool (e.g., 'GITHUB_GET_REPOS')
+   * @param {string} slug - The unique identifier of the tool (e.g., 'GITHUB_LIST_REPOSITORIES')
    * @param {GetRawComposioToolBySlugOptions} [options] - Optional configuration for tool retrieval
    * @param {TransformToolSchemaModifier} [options.modifySchema] - Function to transform the tool schema
    * @returns {Promise<Tool>} The requested tool with its complete schema and metadata
@@ -880,7 +880,7 @@ export class Tools<
    * @example
    * ```typescript
    * // Get a tool by slug
-   * const tool = await composio.tools.getRawComposioToolBySlug('GITHUB_GET_REPOS');
+   * const tool = await composio.tools.getRawComposioToolBySlug('GITHUB_LIST_REPOSITORIES');
    * console.log(tool.name, tool.description);
    *
    * // Get a tool with schema transformation
@@ -1054,7 +1054,7 @@ export class Tools<
    * const hackerNewsUserTool = await composio.tools.get('default', 'HACKERNEWS_GET_USER');
    *
    * // Get a tool with schema modifications
-   * const tool = await composio.tools.get('default', 'GITHUB_GET_REPOS', {
+   * const tool = await composio.tools.get('default', 'GITHUB_LIST_REPOSITORIES', {
    *   modifySchema: (toolSlug, toolkitSlug, schema) => {
    *     // Customize the tool schema
    *     return {...schema, description: 'Custom description'};
@@ -1391,13 +1391,13 @@ export class Tools<
    * @example Execute with a specific version (recommended for production)
    * ```typescript
    * // Look up the tool's current version once, then pin that string in your code or config
-   * const { version } = await composio.tools.getRawComposioToolBySlug('GITHUB_GET_REPOS');
+   * const { version } = await composio.tools.getRawComposioToolBySlug('GITHUB_LIST_ORGANIZATION_REPOSITORIES');
    * console.log(version); // e.g. '20250909_00'
    *
-   * const result = await composio.tools.execute('GITHUB_GET_REPOS', {
+   * const result = await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
    *   userId: 'default',
    *   version: '20250909_00',
-   *   arguments: { owner: 'composio' }
+   *   arguments: { org: 'composio' }
    * });
    * ```
    *
@@ -1416,15 +1416,15 @@ export class Tools<
    *
    * // If toolkitVersions are set during Composio initialization, no need to pass version
    * const composio = new Composio({ toolkitVersions: { github: '20250909_00' } });
-   * const result = await composio.tools.execute('GITHUB_GET_REPOS', {
+   * const result = await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
    *   userId: 'default',
-   *   arguments: { owner: 'composio' }
+   *   arguments: { org: 'composio' }
    * });
    * ```
    *
    * @example Execute with modifiers
    * ```typescript
-   * const result = await composio.tools.execute('GITHUB_GET_ISSUES', {
+   * const result = await composio.tools.execute('GITHUB_LIST_REPOSITORY_ISSUES', {
    *   userId: 'default',
    *   version: '20250909_00',
    *   arguments: { owner: 'composio', repo: 'sdk' }
@@ -1442,7 +1442,7 @@ export class Tools<
    *
    * @example Execute with timeout
    * ```typescript
-   * const result = await composio.tools.execute('HACKERNEWS_GET_FRONTPAGE', {
+   * const result = await composio.tools.execute('HACKERNEWS_GET_TOP_STORIES', {
    *   userId: 'default',
    *   arguments: {},
    *   dangerouslySkipVersionCheck: true,
@@ -1637,7 +1637,7 @@ export class Tools<
    * ```typescript
    * // Get all available tools as an enum
    * const toolsEnum = await composio.tools.getToolsEnum();
-   * console.log(toolsEnum); // ['GITHUB_GET_REPOS', ...]
+   * console.log(toolsEnum); // ['GITHUB_LIST_REPOSITORIES', ...]
    * ```
    */
   async getToolsEnum(requestOptions?: ComposioRequestOptions): Promise<ToolRetrieveEnumResponse> {

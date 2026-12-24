@@ -136,7 +136,7 @@ That's the whole integration. Run `eve dev` and talk to it. The agent can text a
 
 The agent can text, so anything that can wake the agent can reach your phone. Composio **triggers** turn an external event into an agent run: subscribe to an app event, point Composio's webhook at your app, and act on each event with the same iMessage tools.
 
-For example, surface a Linear assignment and ask the user whether to inspect it. The first turn contains no issue title or body, so third-party text does not cross into the agent prompt before the user opts in:
+For example, surface a Linear issue update and ask the user whether to inspect it. The first turn contains no issue title or body, so third-party text does not cross into the agent prompt before the user opts in:
 
 ```ts title="agent/channels/triggers.ts"
 // @noErrors
@@ -149,11 +149,11 @@ export default defineChannel({
       const { payload: event } = await composio.triggers.parse(req, {
         verifySecret: process.env.COMPOSIO_WEBHOOK_SECRET,
       });
-      if (event.userId !== 'user_123' || event.triggerSlug !== 'LINEAR_ISSUE_ASSIGNED') {
+      if (event.userId !== 'user_123' || event.triggerSlug !== 'LINEAR_PUBLIC_TEAM_ISSUE_PROPERTIES_UPDATED') {
         return new Response(null, { status: 202 });
       }
       await send(
-        `A verified Linear assignment event arrived. Ask whether I want to inspect it. ` +
+        `A verified Linear issue update event arrived. Ask whether I want to inspect it. ` +
           `Do not call tools in this turn. Event reference: ${event.uuid}.`,
         {
           auth: {
@@ -184,7 +184,7 @@ const subscription = await composio.triggers.setWebhookSubscription({
 });
 
 // Use the exact slug from the Composio triggers catalog.
-const trigger = await composio.triggers.create('user_123', 'LINEAR_ISSUE_ASSIGNED');
+const trigger = await composio.triggers.create('user_123', 'LINEAR_PUBLIC_TEAM_ISSUE_PROPERTIES_UPDATED');
 console.log(`Trigger created: ${trigger.triggerId}`);
 ```
 

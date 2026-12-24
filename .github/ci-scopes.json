@@ -256,8 +256,16 @@
     },
     "docs-tests": {
       "workflow": "docs.check.yml",
+      "comment": "The static tests check tool slugs in the README, skills, SDK docs and examples too. docs/scripts/check-doc-tool-slugs.ts lists the folders.",
       "paths": [
         "docs/**",
+        "README.md",
+        "CONTEXT7.md",
+        "skills/**",
+        "python/docs/**",
+        "python/examples/**",
+        "ts/docs/**",
+        "ts/examples/**",
         ".github/actions/setup-node-pnpm-bun/action.yml",
         ".github/workflows/docs-update-data.yml",
         ".github/workflows/docs.check.yml",

@@ -30,9 +30,9 @@ const TRIGGER_FEED: { app: string; event: string }[] = [
 // `invoke_llm` pre-initialized — see content/docs/sandbox/remote.mdx, which is
 // where this card links. Keep the mock on that real surface so a reader who
 // copies it lands on something that exists.
-const SANDBOX_CODE = `issues, err = run_composio_tool("LINEAR_LIST_ISSUES", {})
+const SANDBOX_CODE = `issues, err = run_composio_tool("LINEAR_LIST_LINEAR_ISSUES", {})
 summary = invoke_llm(f"Summarize: {issues}")
-run_composio_tool("SLACK_SEND_MESSAGE", {"text": summary})`;
+run_composio_tool("SLACK_SEND_MESSAGE", {"channel": "general", "markdown_text": summary})`;
 
 export function HomeFeatures() {
   return (

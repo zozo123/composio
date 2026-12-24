@@ -31,7 +31,7 @@ const composio = new Composio({
 // 1. Create MCP configuration
 const mcpConfig = await composio.mcp.create('my-server-name', {
   toolkits: [{ toolkit: 'github', authConfigId: 'ac_233434343' }],
-  allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOS'],
+  allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES'],
   manuallyManageConnections: false,
 });
 
@@ -201,7 +201,7 @@ const serverWithNewTools = await composio.mcp.update("mcp_12345", {
       authConfigId: "auth_xyz789"
     }
   ],
-  allowedTools: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOS", "SLACK_SEND_MESSAGE"]
+  allowedTools: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOSITORIES", "SLACK_SEND_MESSAGE"]
 });
 ```
 
@@ -289,7 +289,7 @@ const mcpConfig = await composio.mcp.create('multi-toolkit-assistant', {
     'GMAIL_FETCH_EMAILS',
     'GMAIL_SEND_EMAIL', 
     'GITHUB_CREATE_AN_ISSUE',
-    'GITHUB_LIST_REPOS'
+    'GITHUB_LIST_REPOSITORIES'
   ],
   manuallyManageConnections: false,
 });
@@ -335,8 +335,8 @@ const composio = new Composio({
 
 // Create multiple MCP configurations for different use cases
 const personalConfig = await composio.mcp.create('personal-assistant', {
-  toolkits: ['gmail', 'calendar'],
-  allowedTools: ['GMAIL_FETCH_EMAILS', 'CALENDAR_LIST_EVENTS'],
+  toolkits: ['gmail', 'googlecalendar'],
+  allowedTools: ['GMAIL_FETCH_EMAILS', 'GOOGLECALENDAR_EVENTS_LIST'],
   manuallyManageConnections: false,
 });
 
@@ -366,8 +366,8 @@ const updatedConfig = await composio.mcp.update(personalConfig.id, {
   allowedTools: [
     'GMAIL_FETCH_EMAILS', 
     'GMAIL_SEND_EMAIL',
-    'CALENDAR_LIST_EVENTS',
-    'CALENDAR_CREATE_EVENT'
+    'GOOGLECALENDAR_EVENTS_LIST',
+    'GOOGLECALENDAR_CREATE_EVENT'
   ]
 });
 
@@ -461,9 +461,9 @@ const mcpConfig = await composio.mcp.create('multi-toolkit-server', {
   allowedTools: [
     'GMAIL_FETCH_EMAILS',
     'GMAIL_SEND_EMAIL',
-    'GMAIL_CREATE_DRAFT',
+    'GMAIL_CREATE_EMAIL_DRAFT',
     'SLACK_SEND_MESSAGE',
-    'SLACK_LIST_CHANNELS',
+    'SLACK_LIST_ALL_CHANNELS',
   ],
   manuallyManageConnections: false,
 });
@@ -636,7 +636,7 @@ Be specific about which tools to expose:
 // Good - specific tools for the use case
 const mcpConfig = await composio.mcp.create('email-assistant', {
   toolkits: [{ toolkit: 'gmail', authConfigId: 'ac_gmail' }],
-  allowedTools: ['GMAIL_FETCH_EMAILS', 'GMAIL_SEND_EMAIL', 'GMAIL_CREATE_DRAFT'],
+  allowedTools: ['GMAIL_FETCH_EMAILS', 'GMAIL_SEND_EMAIL', 'GMAIL_CREATE_EMAIL_DRAFT'],
   manuallyManageConnections: false,
 });
 

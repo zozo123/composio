@@ -140,7 +140,7 @@ async def main():
 
         tools = await composio.tools.get(
             user_id="user@example.com",
-            tools=["LINEAR_CREATE_LINEAR_ISSUE", "GITHUB_CREATE_COMMIT"]
+            tools=["LINEAR_CREATE_LINEAR_ISSUE", "GITHUB_CREATE_A_COMMIT"]
         )
         # tools returned is formatted for the provider. by default, OpenAI.
 
@@ -158,7 +158,7 @@ composio = Composio()
 
 tools = composio.tools.get(
     user_id="user@example.com",
-    tools=["LINEAR_CREATE_LINEAR_ISSUE", "GITHUB_CREATE_COMMIT"]
+    tools=["LINEAR_CREATE_LINEAR_ISSUE", "GITHUB_CREATE_A_COMMIT"]
 )
 # tools returned is formatted for the provider. by default, OpenAI.
 ```
@@ -176,7 +176,7 @@ const composio = new Composio({
 // Can specify other providers too, like OpenAI, Anthropic, Vercel AI SDK.
 
 const tools = await composio.tools.get('user@example.com', {
-  tools: ['LINEAR_CREATE_LINEAR_ISSUE', 'GITHUB_CREATE_COMMIT'],
+  tools: ['LINEAR_CREATE_LINEAR_ISSUE', 'GITHUB_CREATE_A_COMMIT'],
 });
 // tools returned is formatted for the provider. by default, OpenAI.
 ```
@@ -185,7 +185,7 @@ const tools = await composio.tools.get('user@example.com', {
 The API returns raw tool definitions. The SDK converts them to the selected provider's format locally.
 
 ```bash
-curl -X GET "https://backend.composio.dev/api/v3.1/tools?tool_slugs=LINEAR_CREATE_LINEAR_ISSUE,GITHUB_CREATE_COMMIT" \
+curl -X GET "https://backend.composio.dev/api/v3.1/tools?tool_slugs=LINEAR_CREATE_LINEAR_ISSUE,GITHUB_CREATE_A_COMMIT" \
   -H "x-api-key: $COMPOSIO_API_KEY"
 ```
   </Tab>

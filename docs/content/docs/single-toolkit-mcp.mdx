@@ -446,7 +446,7 @@ curl -X GET https://backend.composio.dev/api/v3.1/mcp/mcp_server_id \
 updated = await composio.mcp.update(
     server_id="mcp_server_id",
     name="updated-name",
-    allowed_tools=["GMAIL_FETCH_EMAILS", "GMAIL_SEARCH_EMAILS"]
+    allowed_tools=["GMAIL_FETCH_EMAILS", "GMAIL_LIST_THREADS"]
 )
 ```
 </Tab>
@@ -455,7 +455,7 @@ updated = await composio.mcp.update(
 updated = composio.mcp.update(
     server_id="mcp_server_id",
     name="updated-name",
-    allowed_tools=["GMAIL_FETCH_EMAILS", "GMAIL_SEARCH_EMAILS"]
+    allowed_tools=["GMAIL_FETCH_EMAILS", "GMAIL_LIST_THREADS"]
 )
 ```
 </Tab>
@@ -468,7 +468,7 @@ const composio = new Composio({ apiKey: 'your_api_key' });
 // ---cut---
 const updated = await composio.mcp.update("mcp_server_id", {
   name: "updated-name",
-  allowedTools: ["GMAIL_FETCH_EMAILS", "GMAIL_SEARCH_EMAILS"]
+  allowedTools: ["GMAIL_FETCH_EMAILS", "GMAIL_LIST_THREADS"]
 });
 ```
   </Tab>
@@ -477,7 +477,7 @@ const updated = await composio.mcp.update("mcp_server_id", {
 curl -X PATCH https://backend.composio.dev/api/v3.1/mcp/mcp_server_id \
   -H "x-api-key: $COMPOSIO_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"name": "updated-name", "allowed_tools": ["GMAIL_FETCH_EMAILS", "GMAIL_SEARCH_EMAILS"]}'
+  -d '{"name": "updated-name", "allowed_tools": ["GMAIL_FETCH_EMAILS", "GMAIL_LIST_THREADS"]}'
 ```
   </Tab>
 </Tabs>

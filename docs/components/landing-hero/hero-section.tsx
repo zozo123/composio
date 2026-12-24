@@ -96,19 +96,19 @@ const EXAMPLES: Example[] = [
 			query: "fetch slack messages and summarize",
 			tools: [
 				{
-					name: "SLACK_FETCH_MESSAGES",
+					name: "SLACK_FETCH_CONVERSATION_HISTORY",
 					description: "Fetch messages from a Slack channel",
 					appSlug: "slack",
 					highlighted: true,
 				},
 				{
-					name: "SLACK_LIST_CHANNELS",
+					name: "SLACK_LIST_ALL_CHANNELS",
 					description: "List all channels in a workspace",
 					appSlug: "slack",
 					highlighted: true,
 				},
 				{
-					name: "SLACK_GET_THREAD",
+					name: "SLACK_FETCH_MESSAGE_THREAD_FROM_A_CONVERSATION",
 					description: "Get replies in a message thread",
 					appSlug: "slack",
 				},
@@ -126,7 +126,7 @@ const EXAMPLES: Example[] = [
 		sandboxInstances: [
 			{
 				task: "Fetch & process messages",
-				code: "channels = run_composio_tool(\n  'SLACK_LIST_CHANNELS'\n)\nfor ch in channels:\n  msgs = run_composio_tool(\n    'SLACK_FETCH_MESSAGES',\n    channel=ch['id'],\n    limit=500\n  )\n  smart_file_extract(msgs,\n    out=f'/tmp/{ch[\"name\"]}.json'\n  )",
+				code: "channels = run_composio_tool(\n  'SLACK_LIST_ALL_CHANNELS'\n)\nfor ch in channels:\n  msgs = run_composio_tool(\n    'SLACK_FETCH_CONVERSATION_HISTORY',\n    channel=ch['id'],\n    limit=500\n  )\n  smart_file_extract(msgs,\n    out=f'/tmp/{ch[\"name\"]}.json'\n  )",
 				result: "2,480 msgs across 12 channels",
 			},
 			{
@@ -211,7 +211,7 @@ const EXAMPLES: Example[] = [
 					highlighted: true,
 				},
 				{
-					name: "FIGMA_EXPORT_ASSETS",
+					name: "FIGMA_RENDER_IMAGES_OF_FILE_NODES",
 					description: "Export assets as SVG/PNG from Figma",
 					appSlug: "figma",
 					highlighted: true,
@@ -236,20 +236,22 @@ const EXAMPLES: Example[] = [
 		sandboxInstances: [
 			{
 				task: "Export Figma assets",
-				code: "nodes = run_composio_tool(\n  'FIGMA_GET_FILE_NODES',\n  file_key=file_key\n)\nsvgs = []\nfor batch in chunks(nodes, 50):\n  result = run_composio_tool(\n    'FIGMA_EXPORT_ASSETS',\n    ids=[n['id'] for n in batch],\n    format='svg'\n  )\n  svgs.extend(result['files'])",
+				code: "nodes = run_composio_tool(\n  'FIGMA_GET_FILE_NODES',\n  file_key=file_key\n)\nsvgs = []\nfor batch in chunks(nodes, 50):\n  result = run_composio_tool(\n    'FIGMA_RENDER_IMAGES_OF_FILE_NODES',\n    file_key=file_key,\n    ids=','.join(n['id'] for n in batch),\n    format='svg'\n  )\n  svgs.extend(result['files'])",
 				result: "250 SVGs exported",
 			},
 			{
 				task: "Upload to Drive",
-				code: "folder = run_composio_tool(\n  'GDRIVE_CREATE_FOLDER',\n  name='assets/icons'\n)\nfor i, svg in enumerate(svgs):\n  upload_local_file(\n    svg,\n    destination=f'{folder}/{i}.svg'\n  )\n  if i % 50 == 0:\n    print(f'{i}/250 uploaded')",
+				code: "folder = run_composio_tool(\n  'GOOGLEDRIVE_CREATE_FOLDER',\n  name='assets/icons'\n)\nfor i, svg in enumerate(svgs):\n  upload_local_file(\n    svg,\n    destination=f'{folder}/{i}.svg'\n  )\n  if i % 50 == 0:\n    print(f'{i}/250 uploaded')",
 				result: "250/250 uploaded to Drive",
 			},
 		],
 		executeResult: {
-			tool: "GOOGLEDRIVE_SHARE_FOLDER",
+			tool: "GOOGLEDRIVE_CREATE_PERMISSION",
 			params: [
-				{ key: "folder", value: "assets/icons" },
-				{ key: "files", value: "250 SVGs" },
+				{ key: "file_id", value: "assets/icons folder ID" },
+				{ key: "type", value: "user" },
+				{ key: "role", value: "writer" },
+				{ key: "email_address", value: "design@example.com" },
 			],
 			status: "200 OK · folder shared",
 		},
@@ -316,19 +318,19 @@ const EXAMPLES: Example[] = [
 			query: "list sentry errors and create linear issues",
 			tools: [
 				{
-					name: "SENTRY_LIST_ISSUES",
+					name: "SENTRY_RETRIEVE_PROJECT_ISSUES_LIST",
 					description: "List unresolved issues in a project",
 					appSlug: "sentry",
 					highlighted: true,
 				},
 				{
-					name: "SENTRY_GET_EVENT",
+					name: "SENTRY_FETCH_ISSUE_EVENT_BY_ID",
 					description: "Get error event details and stack trace",
 					appSlug: "sentry",
 					highlighted: true,
 				},
 				{
-					name: "LINEAR_CREATE_ISSUE",
+					name: "LINEAR_CREATE_LINEAR_ISSUE",
 					description: "Create a new issue in a Linear team",
 					appSlug: "linear",
 					highlighted: true,
@@ -347,21 +349,21 @@ const EXAMPLES: Example[] = [
 		sandboxInstances: [
 			{
 				task: "Fetch & classify errors",
-				code: "issues = run_composio_tool(\n  'SENTRY_LIST_ISSUES',\n  project='api-prod',\n  status='unresolved'\n)\nfor issue in issues:\n  issue['trace'] = run_composio_tool(\n    'SENTRY_GET_EVENT',\n    issue_id=issue['id']\n  )\nranked = invoke_llm(\n  f'Classify these {len(issues)} errors.'\n  ' Return P0/P1/P2 with reasoning.'\n)",
+				code: "issues = run_composio_tool(\n  'SENTRY_RETRIEVE_PROJECT_ISSUES_LIST',\n  organization_id_or_slug='acme',\n  project_id_or_slug='api-prod',\n  query='is:unresolved'\n)\nfor issue in issues:\n  issue['trace'] = run_composio_tool(\n    'SENTRY_FETCH_ISSUE_EVENT_BY_ID',\n    organization_id_or_slug='acme',\n    issue_id=issue['id'],\n    event_id='latest'\n  )\nranked = invoke_llm(\n  f'Classify these {len(issues)} errors.'\n  ' Return P0/P1/P2 with reasoning.'\n)",
 				result: "47 errors → 5 P0, 12 P1, 30 P2",
 			},
 			{
 				task: "Create Linear issues",
-				code: "p0s = ranked['P0']\nfor error in p0s:\n  issue = run_composio_tool(\n    'LINEAR_CREATE_ISSUE',\n    title=error['title'],\n    team_id='ENG',\n    priority=1,\n    description=error['trace']\n  )\n  upload_local_file(\n    error['stacktrace'],\n    issue_id=issue['id']\n  )",
+				code: "p0s = ranked['P0']\nfor error in p0s:\n  issue = run_composio_tool(\n    'LINEAR_CREATE_LINEAR_ISSUE',\n    title=error['title'],\n    team_id=team_id,\n    priority=1,\n    description=error['trace']\n  )\n  upload_local_file(\n    error['stacktrace'],\n    issue_id=issue['id']\n  )",
 				result: "5 issues created: LIN-482 → LIN-486",
 			},
 		],
 		executeResult: {
-			tool: "LINEAR_CREATE_ISSUE",
+			tool: "LINEAR_CREATE_LINEAR_ISSUE",
 			params: [
-				{ key: "team", value: "ENG" },
-				{ key: "issues", value: "LIN-482 → LIN-486" },
-				{ key: "priority", value: "P0 (urgent)" },
+				{ key: "team_id", value: "9cfb482a-81e3…" },
+				{ key: "title", value: "5 P0 error titles" },
+				{ key: "priority", value: "1 (urgent)" },
 			],
 			status: "200 OK · 5 issues created",
 		},
@@ -1290,12 +1292,12 @@ function SearchCard({
 									slug: "gmail",
 								},
 								{
-									name: "SLACK_LIST_CHANNELS",
+									name: "SLACK_LIST_ALL_CHANNELS",
 									desc: "List channels in workspace",
 									slug: "slack",
 								},
 								{
-									name: "GITHUB_CREATE_PR",
+									name: "GITHUB_CREATE_A_PULL_REQUEST",
 									desc: "Create a pull request",
 									slug: "github",
 								},
@@ -1734,13 +1736,13 @@ function ExecuteCard({
 							src={`${LOGO_CDN}/notion`}
 						/>
 						<span className="font-mono text-[11px] text-fd-foreground/20 leading-tight">
-							NOTION_CREATE_PAGE
+							NOTION_CREATE_NOTION_PAGE
 						</span>
 					</div>
 					<div className="flex flex-col gap-1 border border-fd-border px-2.5 py-2">
 						<div className="flex items-center justify-between text-[10px]">
-							<span className="text-fd-foreground/15">db</span>
-							<span className="text-fd-foreground/20">Tasks</span>
+							<span className="text-fd-foreground/15">parent_id</span>
+							<span className="text-fd-foreground/20">Tasks database ID</span>
 						</div>
 						<div className="flex items-center justify-between text-[10px]">
 							<span className="text-fd-foreground/15">title</span>
@@ -1964,15 +1966,16 @@ function SandboxCard({
 										? inst.code
 										: i === 0
 											? `data = run_composio_tool(
-  'NOTION_QUERY_DB',
-  database='Tasks'
+  'NOTION_QUERY_DATABASE',
+  database_id=tasks_db_id
 )
 results = invoke_llm(
   f'Summarize {len(data)} items'
 )`
 											: `pages = run_composio_tool(
-  'NOTION_LIST_PAGES',
-  limit=50
+  'NOTION_FETCH_DATA',
+  fetch_type='pages',
+  page_size=50
 )
 for p in pages:
   proxy_execute(p['url'])

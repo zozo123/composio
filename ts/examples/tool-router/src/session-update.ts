@@ -31,7 +31,7 @@ console.log(`Tools: ${JSON.stringify(session.config.tools)}`);
 
 // 1. Maps replace, they don't merge: a slack-only tools map removes the gmail entry
 await session.update({
-  tools: { slack: { enable: ['SLACK_SEND_MESSAGE', 'SLACK_LIST_CHANNELS'] } },
+  tools: { slack: { enable: ['SLACK_SEND_MESSAGE', 'SLACK_LIST_ALL_CHANNELS'] } },
 });
 
 console.log(`\nAfter the slack-only tools map (gmail entry is gone):`);

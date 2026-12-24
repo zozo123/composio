@@ -357,9 +357,9 @@ export class MCP {
    *   ],
    *   allowedTools: [
    *     "GITHUB_CREATE_AN_ISSUE",
-   *     "GITHUB_LIST_REPOS",
+   *     "GITHUB_LIST_REPOSITORIES",
    *     "SLACK_SEND_MESSAGE",
-   *     "SLACK_LIST_CHANNELS"
+   *     "SLACK_LIST_ALL_CHANNELS"
    *   ]
    * });
    *

@@ -39,7 +39,7 @@ Errors that occur during tool execution:
 
 ```typescript
 try {
-  const result = await composio.tools.execute('GITHUB_GET_REPO', {
+  const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
     userId: 'default',
     arguments: {
       owner: 'composio',
@@ -84,7 +84,7 @@ When executing tools, you should handle both SDK errors and execution result err
 
 ```typescript
 try {
-  const result = await composio.tools.execute('GITHUB_GET_REPO', {
+  const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
     userId: 'default',
     arguments: {
       owner: 'composio',
@@ -165,7 +165,7 @@ function handleComposioError(error: unknown): void {
 
 // Use the global error handler
 try {
-  const result = await composio.tools.execute('GITHUB_GET_REPO', {
+  const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
     userId: 'default',
     arguments: {
       owner: 'composio',

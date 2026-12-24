@@ -89,14 +89,14 @@ The update:
 <Tab value="Async">
 ```python
 await session.update(
-    tools={"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_CHANNELS"]}},
+    tools={"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]}},
 )
 ```
 </Tab>
 <Tab value="Sync">
 ```python
 session.update(
-    tools={"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_CHANNELS"]}},
+    tools={"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]}},
 )
 ```
 </Tab>
@@ -109,7 +109,7 @@ const composio = new Composio({ apiKey: 'your_api_key' });
 const session = await composio.sessions.use("session_id");
 // ---cut---
 await session.update({
-  tools: { slack: { enable: ["SLACK_SEND_MESSAGE", "SLACK_LIST_CHANNELS"] } },
+  tools: { slack: { enable: ["SLACK_SEND_MESSAGE", "SLACK_LIST_ALL_CHANNELS"] } },
 });
 ```
 </Tab>
@@ -118,7 +118,7 @@ await session.update({
 curl -X PATCH https://backend.composio.dev/api/v3.1/tool_router/session/$SESSION_ID \
   -H "x-api-key: $COMPOSIO_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"tools": {"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_CHANNELS"]}}}'
+  -d '{"tools": {"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]}}}'
 ```
 </Tab>
 </Tabs>
@@ -128,7 +128,7 @@ Stored after the update. The `gmail` entry is gone:
 ```json
 {
   "tools": {
-    "slack": { "enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_CHANNELS"] }
+    "slack": { "enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_ALL_CHANNELS"] }
   }
 }
 ```

@@ -137,7 +137,7 @@ async def example(composio: AsyncComposio):
 
 ## MCP.create
 
-<!-- sync-sha256: 4dda038ffc19565db897608a43e77ed255e116e69106e298a89acaaf4e5a97df -->
+<!-- sync-sha256: 912f3db9b39b55e135693eb1c73b51cfa0f6b075d6bb760fa1e8adf47e5df9b5 -->
 
 ```python
 from composio import AsyncComposio
@@ -157,7 +157,7 @@ async def example(composio: AsyncComposio):
                 'auth_config_id': 'ac_abc',
             },
         ],
-        allowed_tools=['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOS', 'SLACK_SEND_MESSAGE'],
+        allowed_tools=['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES', 'SLACK_SEND_MESSAGE'],
         manually_manage_connections=False
     )
 

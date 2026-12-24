@@ -192,7 +192,7 @@ class MCP(Resource):
                         'auth_config_id': 'ac_abc',
                     },
                 ],
-                allowed_tools=['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOS', 'SLACK_SEND_MESSAGE'],
+                allowed_tools=['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES', 'SLACK_SEND_MESSAGE'],
                 manually_manage_connections=False
             )
 

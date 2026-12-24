@@ -117,12 +117,12 @@ const EXAMPLES: Example[] = [
         tools: [
           {
             slug: 'slack',
-            name: 'SLACK_FETCH_MESSAGES',
+            name: 'SLACK_FETCH_CONVERSATION_HISTORY',
             description: 'Fetch messages from a channel',
           },
           {
             slug: 'slack',
-            name: 'SLACK_LIST_CHANNELS',
+            name: 'SLACK_LIST_ALL_CHANNELS',
             description: 'List channels in a workspace',
           },
           {
@@ -208,7 +208,7 @@ ranked = invoke_llm(
           },
           {
             slug: 'figma',
-            name: 'FIGMA_EXPORT_ASSETS',
+            name: 'FIGMA_RENDER_IMAGES_OF_FILE_NODES',
             description: 'Export assets as SVG/PNG',
           },
           {
@@ -228,8 +228,10 @@ ranked = invoke_llm(
 svgs = []
 for batch in chunks(nodes, 50):
   result = run_composio_tool(
-    'FIGMA_EXPORT_ASSETS',
-    ids=[n['id'] for n in batch],
+    'FIGMA_RENDER_IMAGES_OF_FILE_NODES',
+    file_key=file_key,
+    ids=','.join(n['id'] for n in batch),
+    format='svg',
   )`,
         result: '250 SVGs exported',
       },
@@ -276,17 +278,17 @@ for batch in chunks(nodes, 50):
         tools: [
           {
             slug: 'sentry',
-            name: 'SENTRY_LIST_ISSUES',
+            name: 'SENTRY_LIST_AN_ORGANIZATIONS_ISSUES',
             description: 'List unresolved issues',
           },
           {
             slug: 'sentry',
-            name: 'SENTRY_GET_EVENT',
+            name: 'SENTRY_FETCH_ISSUE_EVENT_BY_ID',
             description: 'Get error event details',
           },
           {
             slug: 'linear',
-            name: 'LINEAR_CREATE_ISSUE',
+            name: 'LINEAR_CREATE_LINEAR_ISSUE',
             description: 'Create a new Linear issue',
           },
         ],
@@ -294,12 +296,12 @@ for batch in chunks(nodes, 50):
       {
         kind: 'execute',
         sessionId: 'sx-4r9b',
-        tool: 'LINEAR_CREATE_ISSUE',
+        tool: 'LINEAR_CREATE_LINEAR_ISSUE',
         toolkitSlug: 'linear',
         params: [
-          { key: 'team', value: 'ENG' },
-          { key: 'priority', value: 'P0 (urgent)' },
-          { key: 'issues', value: 'LIN-482 → LIN-486' },
+          { key: 'team_id', value: '9cfb482a-81e3…' },
+          { key: 'title', value: '5 P0 error titles' },
+          { key: 'priority', value: '1 (urgent)' },
         ],
         status: '200 OK · 5 issues created',
       },

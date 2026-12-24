@@ -42,21 +42,21 @@ import { ToolExecuteParams, ToolExecuteResponse, Tool, ToolExecuteMetaParams } f
  * const beforeExecute = ({ params, toolSlug, toolkitSlug }) => {
  *   // Handle different tools
  *   switch (toolSlug) {
- *     case 'GITHUB_SEARCH_REPOS':
+ *     case 'GITHUB_SEARCH_REPOSITORIES':
  *       // Enhance search query with additional filters
  *       return {
  *         ...params,
  *         arguments: {
  *           ...params.arguments,
- *           q: `${params.arguments.query} in:name,description language:typescript stars:>100`,
+ *           q: `${params.arguments.q} in:name,description language:typescript stars:>100`,
  *           sort: 'stars',
  *           order: 'desc'
  *         }
  *       };
  *
- *     case 'NPM_PACKAGE_INFO':
+ *     case 'NPM_REGISTRY_GET_PACKAGE':
  *       // Validate and normalize package name
- *       const pkgName = params.arguments.packageName.trim().toLowerCase();
+ *       const pkgName = params.arguments.package.trim().toLowerCase();
  *       if (!pkgName) {
  *         throw new Error('Package name is required');
  *       }
@@ -65,8 +65,7 @@ import { ToolExecuteParams, ToolExecuteResponse, Tool, ToolExecuteMetaParams } f
  *         ...params,
  *         arguments: {
  *           ...params.arguments,
- *           packageName: pkgName,
- *           includeVersions: true
+ *           package: pkgName
  *         }
  *       };
  *
@@ -101,8 +100,8 @@ export type beforeExecuteModifier = (context: {
  * ```typescript
  * // Example 1: Transform and enrich response data
  * const afterExecute = ({ result, toolSlug, toolkitSlug }) => {
- *   // Handle successful GitHub repository listing
- *   if (toolSlug === 'GITHUB_LIST_REPOS' && result.successful) {
+ *   // Handle successful GitHub repository search
+ *   if (toolSlug === 'GITHUB_SEARCH_REPOSITORIES' && result.successful) {
  *     // Transform the returned repos into a more useful format
  *     const repositories = result.data.items.map(repo => ({
  *       name: repo.name,
@@ -392,9 +391,9 @@ export type ToolOptions = {
  * @example
  * ```typescript
  * // Execute a tool with request and response modifications
- * const result = await composio.tools.execute('GITHUB_GET_REPOS', {
+ * const result = await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
  *   userId: 'default',
- *   arguments: { owner: 'composio' }
+ *   arguments: { org: 'composio' }
  * }, {
  *   beforeExecute: (context) => {
  *     console.log(`Executing ${context.toolSlug} from ${context.toolkitSlug}`);
@@ -558,7 +557,7 @@ export type SessionExecuteMetaModifiers = {
  * @example
  * ```typescript
  * // Configure agentic tools with schema and execution modifications
- * const agenticTools = await vercel.tools.get('default', 'GITHUB_GET_REPOS', {
+ * const agenticTools = await vercel.tools.get('default', 'GITHUB_LIST_REPOSITORIES', {
  *   modifySchema: (context) => {
  *     return {
  *       ...context.schema,
@@ -638,7 +637,7 @@ export type SessionMetaToolOptions = ToolOptions & SessionExecuteMetaModifiers;
  * @example
  * ```typescript
  * // With standard provider (non-agentic)
- * const tools = await composio.tools.get('default', 'GITHUB_GET_REPOS', {
+ * const tools = await composio.tools.get('default', 'GITHUB_LIST_REPOSITORIES', {
  *   modifySchema: (context) => context.schema
  * });
  *
@@ -648,7 +647,7 @@ export type SessionMetaToolOptions = ToolOptions & SessionExecuteMetaModifiers;
  *   provider: new VercelProvider()
  * });
  *
- * const agenticTools = await vercel.tools.get('default', 'GITHUB_GET_REPOS', {
+ * const agenticTools = await vercel.tools.get('default', 'GITHUB_LIST_REPOSITORIES', {
  *   modifySchema: (context) => context.schema,
  *   beforeExecute: (context) => context.params,
  *   afterExecute: (context) => context.result

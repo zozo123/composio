@@ -30,7 +30,7 @@ const tools = await composio.tools.get('default', {
 
 
 // ❌ This could expose other users' data
-const result = await composio.tools.execute('GITHUB_GET_REPO', {
+const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
   userId: 'default',
   arguments: { owner: 'example', repo: 'repo' },
 });
@@ -55,7 +55,7 @@ const userTools = await composio.tools.get(userId, {
   toolkits: ['github'],
 });
 
-const result = await composio.tools.execute('GITHUB_GET_REPO', {
+const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
   userId: userId,
   arguments: { owner: 'example', repo: 'repo' },
 });
@@ -215,7 +215,7 @@ async function getUserGitHubTools(userId: string) {
 
 // 3. Execute tool for specific user
 async function getUserRepos(userId: string) {
-  return await composio.tools.execute('GITHUB_LIST_REPOS', {
+  return await composio.tools.execute('GITHUB_LIST_REPOSITORIES', {
     userId: userId,
     arguments: {
       per_page: 10,
@@ -248,8 +248,8 @@ app.get('/api/github/repos', async (req, res) => {
 
 Tools are the fundamental units of functionality in Composio. Each tool represents a specific action that can be performed, such as "Get GitHub Repository" or "Send Email". Tools have:
 
-- **Slug**: A unique identifier (e.g., `GITHUB_GET_REPO`)
-- **Name**: A human-readable name (e.g., "Get GitHub Repository")
+- **Slug**: A unique identifier (e.g., `GITHUB_GET_A_REPOSITORY`)
+- **Name**: A human-readable name (e.g., "Get a repository")
 - **Description**: A description of what the tool does
 - **Input Parameters**: The arguments required to execute the tool
 - **Output Parameters**: The data returned by the tool
@@ -258,7 +258,7 @@ Tools are organized into toolkits and can be executed through the Composio SDK.
 
 ```typescript
 // Example: Execute a GitHub tool
-const result = await composio.tools.execute('GITHUB_GET_REPO', {
+const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
   userId: 'default',
   arguments: {
     owner: 'composio',
@@ -371,7 +371,7 @@ There are two ways to use tools in Composio:
 1. **Direct Execution** (Traditional approach):
    ```typescript
    // Directly execute tools through the SDK
-   const result = await composio.tools.execute('GITHUB_GET_REPO', {
+   const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
      userId: 'user123',
      arguments: { owner: 'example', repo: 'repo' }
    });

@@ -170,7 +170,7 @@ const githubTools = await composio.tools.get('default', {
 });
 
 // Get a specific tool by slug
-const getRepoTool = await composio.tools.get('default', 'GITHUB_GET_REPO');
+const getRepoTool = await composio.tools.get('default', 'GITHUB_GET_A_REPOSITORY');
 ```
 
 ### Executing a Tool
@@ -179,7 +179,7 @@ To execute a tool, you need to provide the tool's slug and the parameters:
 
 ```typescript
 // Execute a GitHub tool
-const result = await composio.tools.execute('GITHUB_GET_REPO', {
+const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
   userId: 'default',
   arguments: {
     owner: 'composio',
@@ -225,7 +225,7 @@ Once you have a connected account, you can use it when executing tools:
 
 ```typescript
 // Execute a tool with a connected account
-const result = await composio.tools.execute('GITHUB_GET_REPOS', {
+const result = await composio.tools.execute('GITHUB_LIST_REPOSITORIES', {
   userId: 'user123',
   connectedAccountId: connectedAccount.id,
   arguments: {},

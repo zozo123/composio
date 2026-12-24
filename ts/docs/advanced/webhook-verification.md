@@ -256,15 +256,18 @@ const result = await composio.triggers.verifyWebhook({
   "type": "composio.trigger.message",
   "metadata": {
     "log_id": "log-123",
-    "trigger_slug": "GITHUB_PUSH_EVENT",
+    "trigger_slug": "GITHUB_COMMIT_EVENT",
     "trigger_id": "trigger-nano-123",
     "connected_account_id": "conn-nano-123",
     "auth_config_id": "auth-nano-123",
     "user_id": "user-456"
   },
   "data": {
-    "action": "push",
-    "repository": "my-repo"
+    "author": "octocat",
+    "id": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "message": "Fix typo in README",
+    "timestamp": "2024-01-01T00:00:00Z",
+    "url": "https://github.com/octocat/my-repo/commit/7fd1a60b01f91b314f59955a4e4d4e80d8edf11d"
   }
 }
 ```
@@ -273,7 +276,7 @@ const result = await composio.triggers.verifyWebhook({
 
 ```json
 {
-  "type": "github_push_event",
+  "type": "github_commit_event",
   "timestamp": "2024-01-01T00:00:00.000Z",
   "log_id": "log-123",
   "data": {
@@ -282,8 +285,11 @@ const result = await composio.triggers.verifyWebhook({
     "trigger_nano_id": "trigger-nano-123",
     "trigger_id": "trigger-123",
     "user_id": "user-456",
-    "action": "push",
-    "repository": "my-repo"
+    "author": "octocat",
+    "id": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "message": "Fix typo in README",
+    "timestamp": "2024-01-01T00:00:00Z",
+    "url": "https://github.com/octocat/my-repo/commit/7fd1a60b01f91b314f59955a4e4d4e80d8edf11d"
   }
 }
 ```
@@ -292,12 +298,15 @@ const result = await composio.triggers.verifyWebhook({
 
 ```json
 {
-  "trigger_name": "GITHUB_PUSH_EVENT",
+  "trigger_name": "GITHUB_COMMIT_EVENT",
   "connection_id": "conn-123",
   "trigger_id": "trigger-123",
   "payload": {
-    "action": "push",
-    "repository": "my-repo"
+    "author": "octocat",
+    "id": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "message": "Fix typo in README",
+    "timestamp": "2024-01-01T00:00:00Z",
+    "url": "https://github.com/octocat/my-repo/commit/7fd1a60b01f91b314f59955a4e4d4e80d8edf11d"
   },
   "log_id": "log-123"
 }

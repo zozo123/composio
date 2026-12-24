@@ -46,10 +46,10 @@ const customizedTools = await composio.tools.get('default', {
 
 ```typescript
 // Get a specific tool by slug
-const tool = await composio.tools.get('default', 'GITHUB_GET_REPO');
+const tool = await composio.tools.get('default', 'GITHUB_GET_A_REPOSITORY');
 
 // Get a tool with schema modifications
-const customTool = await composio.tools.get('default', 'GITHUB_GET_REPOS', {
+const customTool = await composio.tools.get('default', 'GITHUB_LIST_REPOSITORIES', {
   modifySchema: ({ toolSlug, toolkitSlug, schema }) => {
     return { ...schema, description: 'Enhanced GitHub repository tool' };
   }
@@ -71,7 +71,7 @@ Executes a given tool with the provided parameters manually.
 
 ```typescript
 // Execute with a pinned version (REQUIRED for workflows and manual execution)
-const result = await composio.tools.execute('GITHUB_GET_ISSUES', {
+const result = await composio.tools.execute('GITHUB_LIST_REPOSITORY_ISSUES', {
   userId: 'default',
   arguments: { owner: 'composio', repo: 'sdk' },
   version: '12082025_00', // Specific version required
@@ -85,7 +85,7 @@ const composio = new Composio({
   }
 });
 
-const result = await composio.tools.execute('GITHUB_GET_ISSUES', {
+const result = await composio.tools.execute('GITHUB_LIST_REPOSITORY_ISSUES', {
   userId: 'default',
   arguments: { owner: 'composio', repo: 'sdk' },
   // Uses pinned version from initialization
@@ -101,7 +101,7 @@ const result = await composio.tools.execute('SLACK_SEND_MESSAGE', {
 
 // Execute with modifiers
 const result = await composio.tools.execute(
-  'GITHUB_GET_ISSUES',
+  'GITHUB_LIST_REPOSITORY_ISSUES',
   {
     userId: 'default',
     arguments: { owner: 'composio', repo: 'sdk' },
@@ -140,7 +140,7 @@ When building workflows that require manually executing tools, **a specific pinn
 
 **1. Specify a concrete version in the execute call** (Recommended):
 ```typescript
-const result = await composio.tools.execute('GITHUB_GET_ISSUES', {
+const result = await composio.tools.execute('GITHUB_LIST_REPOSITORY_ISSUES', {
   userId: 'default',
   arguments: { owner: 'composio', repo: 'sdk' },
   version: '12082025_00', // Explicit version for this tool
@@ -157,7 +157,7 @@ const composio = new Composio({
 });
 
 // Now execute without version parameter - uses pinned version from config
-const result = await composio.tools.execute('GITHUB_GET_ISSUES', {
+const result = await composio.tools.execute('GITHUB_LIST_REPOSITORY_ISSUES', {
   userId: 'default',
   arguments: { owner: 'composio', repo: 'sdk' },
 });
@@ -165,7 +165,7 @@ const result = await composio.tools.execute('GITHUB_GET_ISSUES', {
 
 **3. Use `dangerouslySkipVersionCheck: true`** (NOT recommended for production):
 ```typescript
-const result = await composio.tools.execute('GITHUB_GET_ISSUES', {
+const result = await composio.tools.execute('GITHUB_LIST_REPOSITORY_ISSUES', {
   userId: 'default',
   arguments: { owner: 'composio', repo: 'sdk' },
   dangerouslySkipVersionCheck: true, // Bypasses version validation and uses 'latest'
@@ -199,7 +199,7 @@ const limitedTools = await composio.tools.getRawComposioTools({
 
 // Get specific tools by slug
 const specificTools = await composio.tools.getRawComposioTools({
-  tools: ['GITHUB_GET_REPOS', 'HACKERNEWS_GET_USER']
+  tools: ['GITHUB_LIST_REPOSITORIES', 'HACKERNEWS_GET_USER']
 });
 
 // Get tools with schema transformation
@@ -236,7 +236,7 @@ Retrieves a specific tool by its slug from the Composio API. This method provide
 
 ```typescript
 // Get a tool by slug
-const tool = await composio.tools.getRawComposioToolBySlug('GITHUB_GET_REPOS');
+const tool = await composio.tools.getRawComposioToolBySlug('GITHUB_LIST_REPOSITORIES');
 
 // Get a tool with schema transformation
 const customizedTool = await composio.tools.getRawComposioToolBySlug(
@@ -268,7 +268,7 @@ console.log({
 
 **Parameters:**
 
-- `slug` (string): The unique identifier of the tool (e.g., 'GITHUB_GET_REPOS')
+- `slug` (string): The unique identifier of the tool (e.g., 'GITHUB_LIST_REPOSITORIES')
 - `options` (GetRawComposioToolBySlugOptions): Optional configuration for tool retrieval
   - `modifySchema` (TransformToolSchemaModifier): Function to transform the tool schema
 
@@ -419,7 +419,7 @@ Examples:
 ```typescript
 // Get specific tools by slug
 const specificTools = await composio.tools.get('default', {
-  tools: ['GITHUB_GET_REPO', 'GITHUB_LIST_ISSUES'],
+  tools: ['GITHUB_GET_A_REPOSITORY', 'GITHUB_LIST_REPOSITORY_ISSUES'],
 });
 
 // Search for tools across all or specific toolkits

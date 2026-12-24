@@ -15,7 +15,7 @@ import type { RequestOptions as ClientRequestOptions } from '@composio/client';
  * @example Timeout after 5 seconds
  * ```typescript
  * await composio.tools.execute(
- *   'HACKERNEWS_GET_FRONTPAGE',
+ *   'HACKERNEWS_GET_TOP_STORIES',
  *   { userId: 'default', arguments: {} },
  *   { signal: AbortSignal.timeout(5_000) }
  * );

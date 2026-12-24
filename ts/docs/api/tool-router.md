@@ -314,7 +314,10 @@ const getImportant = experimental_createTool('GET_IMPORTANT_EMAILS', {
   inputParams: z.object({ limit: z.number().default(10) }),
   execute: async (input, ctx) => {
     // Same response shape as session.execute(): { data, error, logId }
-    const result = await ctx.execute('GMAIL_SEARCH', { query: 'is:important' });
+    const result = await ctx.execute('GMAIL_FETCH_EMAILS', {
+      query: 'is:important',
+      max_results: input.limit,
+    });
     return { emails: result.data };
   },
 });

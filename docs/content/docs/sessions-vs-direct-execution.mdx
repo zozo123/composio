@@ -202,7 +202,7 @@ async def main():
         # Fetch specific tools
         tools = await composio.tools.get(
             user_id="user_123",
-            tools=["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_ISSUES"]
+            tools=["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOSITORY_ISSUES"]
         )
 
         # Or by toolkit
@@ -237,7 +237,7 @@ composio = Composio(
 # Fetch specific tools
 tools = composio.tools.get(
     user_id="user_123",
-    tools=["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_ISSUES"]
+    tools=["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOSITORY_ISSUES"]
 )
 
 # Or by toolkit
@@ -271,7 +271,7 @@ const composio = new Composio({
 
 // Fetch specific tools
 const tools = await composio.tools.get("user_123", {
-  tools: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_ISSUES"],
+  tools: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOSITORY_ISSUES"],
 });
 
 // Or by toolkit
@@ -291,7 +291,7 @@ const result = await composio.tools.execute("GITHUB_CREATE_AN_ISSUE", {
 <Tab value="API">
 ```bash
 # Fetch specific tools
-curl -X GET "https://backend.composio.dev/api/v3.1/tools?tool_slugs=GITHUB_CREATE_AN_ISSUE,GITHUB_LIST_ISSUES&toolkit_versions=latest" \
+curl -X GET "https://backend.composio.dev/api/v3.1/tools?tool_slugs=GITHUB_CREATE_AN_ISSUE,GITHUB_LIST_REPOSITORY_ISSUES&toolkit_versions=latest" \
   -H "x-api-key: $COMPOSIO_API_KEY"
 
 # Or by toolkit

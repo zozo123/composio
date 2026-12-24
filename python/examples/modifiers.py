@@ -97,8 +97,8 @@ def add_custom_auth(
 
 result = composio.tools.execute(
     user_id="default",
-    slug="NOTION_GET_DATABASES",
-    arguments={},
+    slug="NOTION_FETCH_DATA",
+    arguments={"fetch_type": "databases"},
     modifiers=[
         add_custom_auth,
     ],

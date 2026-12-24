@@ -42,7 +42,7 @@ async def main():
         }
 
         result = await composio.tools.execute(
-            slug="GOOGLECALENDAR_LIST_EVENTS",
+            slug="GOOGLECALENDAR_EVENTS_LIST",
             user_id="user_123",
             arguments={},
             dangerously_skip_version_check=True,  # required when running "latest"
@@ -74,7 +74,7 @@ auth_params: tool_execute_params.CustomAuthParams = {
 }
 
 result = composio.tools.execute(
-    slug="GOOGLECALENDAR_LIST_EVENTS",
+    slug="GOOGLECALENDAR_EVENTS_LIST",
     user_id="user_123",
     arguments={},
     dangerously_skip_version_check=True,  # required when running "latest"
@@ -95,7 +95,7 @@ const composio = new Composio({
 });
 
 const result = await composio.tools.execute(
-  "GOOGLECALENDAR_LIST_EVENTS",
+  "GOOGLECALENDAR_EVENTS_LIST",
   {
     userId: "user_123",
     arguments: {},
@@ -117,7 +117,7 @@ console.log(JSON.stringify(result, null, 2));
   </Tab>
   <Tab value="API">
 ```bash
-curl -X POST https://backend.composio.dev/api/v3.1/tools/execute/GOOGLECALENDAR_LIST_EVENTS \
+curl -X POST https://backend.composio.dev/api/v3.1/tools/execute/GOOGLECALENDAR_EVENTS_LIST \
   -H "x-api-key: $COMPOSIO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -193,7 +193,7 @@ async def main():
 
 
         result = await composio.tools.execute(
-            slug="NOTION_GET_DATABASE_ITEMS",
+            slug="NOTION_QUERY_DATABASE",
             user_id="user_123",
             arguments={"database_id": "1234567890"},
             dangerously_skip_version_check=True,  # required when running "latest"
@@ -237,7 +237,7 @@ def add_custom_auth(
 
 
 result = composio.tools.execute(
-    slug="NOTION_GET_DATABASE_ITEMS",
+    slug="NOTION_QUERY_DATABASE",
     user_id="user_123",
     arguments={"database_id": "1234567890"},
     dangerously_skip_version_check=True,  # required when running "latest"
@@ -275,7 +275,7 @@ const addCustomAuth: beforeExecuteModifier = ({ toolkitSlug, params }) => {
 };
 
 const result = await composio.tools.execute(
-  "NOTION_GET_DATABASE_ITEMS",
+  "NOTION_QUERY_DATABASE",
   {
     userId: "user_123",
     arguments: {

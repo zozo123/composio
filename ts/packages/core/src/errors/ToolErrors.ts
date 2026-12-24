@@ -276,18 +276,18 @@ export class ComposioGlobalExecuteToolFnNotSetError extends ComposioError {
  *
  * @example ❌ This will throw ComposioToolVersionRequiredError if toolkitVersions is 'latest'
  * ```typescript
- * await composio.tools.execute('GITHUB_GET_REPOS', {
+ * await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
  *   userId: 'default',
- *   arguments: { owner: 'composio' }
+ *   arguments: { org: 'composio' }
  * });
  * ```
  *
  * @example ✅ Fix 1: Pass specific version in execute call
  * ```typescript
- * await composio.tools.execute('GITHUB_GET_REPOS', {
+ * await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
  *   userId: 'default',
  *   version: '20250909_00',
- *   arguments: { owner: 'composio' }
+ *   arguments: { org: 'composio' }
  * });
  * ```
  *
@@ -296,27 +296,27 @@ export class ComposioGlobalExecuteToolFnNotSetError extends ComposioError {
  * const composio = new Composio({
  *   toolkitVersions: { github: '20250909_00' }
  * });
- * await composio.tools.execute('GITHUB_GET_REPOS', {
+ * await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
  *   userId: 'default',
- *   arguments: { owner: 'composio' }
+ *   arguments: { org: 'composio' }
  * });
  * ```
  *
  * @example ✅ Fix 3: Use environment variable
  * ```typescript
  * // Set: COMPOSIO_TOOLKIT_VERSION_GITHUB=20250909_00
- * await composio.tools.execute('GITHUB_GET_REPOS', {
+ * await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
  *   userId: 'default',
- *   arguments: { owner: 'composio' }
+ *   arguments: { org: 'composio' }
  * });
  * ```
  *
  * @example ⚠️ Fix 4: Skip version check (not recommended for production)
  * ```typescript
- * await composio.tools.execute('GITHUB_GET_REPOS', {
+ * await composio.tools.execute('GITHUB_LIST_ORGANIZATION_REPOSITORIES', {
  *   userId: 'default',
  *   dangerouslySkipVersionCheck: true,
- *   arguments: { owner: 'composio' }
+ *   arguments: { org: 'composio' }
  * });
  * ```
  */

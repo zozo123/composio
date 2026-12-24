@@ -65,7 +65,7 @@ const tools = await composio.tools.get('default', {
 });
 
 // Execute a tool
-const result = await composio.tools.execute('GITHUB_GET_REPO', {
+const result = await composio.tools.execute('GITHUB_GET_A_REPOSITORY', {
   userId: 'default',
   arguments: {
     owner: 'composio',

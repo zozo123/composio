@@ -129,7 +129,7 @@ class MyAIProvider(NonAgenticProvider[MyAITool, MyAIToolCollection], name="my-ai
         Example usage:
         result = await my_provider.execute_my_ai_tool_call(
             user_id="default",
-            tool_call={"name": "GITHUB_STAR_REPO", "arguments": {"owner": "composiohq", "repo": "composio"}}
+            tool_call={"name": "GITHUB_STAR_A_REPOSITORY_FOR_THE_AUTHENTICATED_USER", "arguments": {"owner": "composiohq", "repo": "composio"}}
         )
         """
         # Use the built-in aexecute_tool method
@@ -189,7 +189,7 @@ class MyAIProvider(NonAgenticProvider[MyAITool, MyAIToolCollection], name="my-ai
         Example usage:
         result = my_provider.execute_my_ai_tool_call(
             user_id="default",
-            tool_call={"name": "GITHUB_STAR_REPO", "arguments": {"owner": "composiohq", "repo": "composio"}}
+            tool_call={"name": "GITHUB_STAR_A_REPOSITORY_FOR_THE_AUTHENTICATED_USER", "arguments": {"owner": "composiohq", "repo": "composio"}}
         )
         """
         # Use the built-in execute_tool method

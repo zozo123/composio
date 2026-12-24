@@ -31,7 +31,7 @@ print(f"Tools: {session.config.tools}")
 
 # 1. Maps replace, they don't merge: a slack-only tools map removes the gmail entry
 session.update(
-    tools={"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_CHANNELS"]}},
+    tools={"slack": {"enable": ["SLACK_SEND_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]}},
 )
 
 print("\nAfter the slack-only tools map (gmail entry is gone):")

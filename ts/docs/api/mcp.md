@@ -76,7 +76,7 @@ const server = await composio.mcp.create('personal-mcp-server', {
     {
       toolkit: 'github',
       authConfigId: 'ac_xyz',
-      allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOS'],
+      allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES'],
     },
     {
       toolkit: 'slack',
@@ -183,12 +183,12 @@ const serverWithNewTools = await composio.mcp.update('mcp_12345', {
     {
       toolkit: 'github',
       authConfigId: 'auth_abc123',
-      allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOS'],
+      allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES'],
     },
     {
       toolkit: 'slack',
       authConfigId: 'auth_xyz789',
-      allowedTools: ['SLACK_SEND_MESSAGE', 'SLACK_LIST_CHANNELS'],
+      allowedTools: ['SLACK_SEND_MESSAGE', 'SLACK_LIST_ALL_CHANNELS'],
     },
   ],
 });
@@ -351,7 +351,7 @@ Be specific about allowed tools to maintain security:
 // Specific tools (recommended)
 {
   toolkit: "github",
-  allowedTools: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOS"]
+  allowedTools: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOSITORIES"]
 }
 
 // Avoid allowing all tools unless necessary

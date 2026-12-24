@@ -31,7 +31,7 @@ const tools = await composio.tools.get(
       }
 
       // Modify parameters for a specific tool
-      if (toolSlug === 'GITHUB_GET_REPO') {
+      if (toolSlug === 'GITHUB_GET_A_REPOSITORY') {
         if (tool.inputParameters?.properties?.owner) {
           // Add more detailed description
           tool.inputParameters.properties.owner.description =
@@ -52,7 +52,7 @@ Before execution modifiers allow you to modify the input parameters before a too
 ```typescript
 // Modify parameters before execution
 const result = await composio.tools.execute(
-  'GITHUB_GET_REPO',
+  'GITHUB_LIST_REPOSITORY_ISSUES',
   {
     userId: 'default',
     arguments: {
@@ -67,9 +67,9 @@ const result = await composio.tools.execute(
         params.arguments.owner = params.arguments.owner.toLowerCase();
       }
 
-      // Add a default branch parameter
-      if (toolSlug === 'GITHUB_GET_REPO' && !params.arguments.branch) {
-        params.arguments.branch = 'main';
+      // Add a default page size
+      if (toolSlug === 'GITHUB_LIST_REPOSITORY_ISSUES' && !params.arguments.per_page) {
+        params.arguments.per_page = 50;
       }
 
       // Add tracing for debugging
@@ -88,7 +88,7 @@ After execution modifiers allow you to transform the output after a tool has exe
 ```typescript
 // Modify results after execution
 const result = await composio.tools.execute(
-  'GITHUB_GET_REPO',
+  'GITHUB_GET_A_REPOSITORY',
   {
     userId: 'default',
     arguments: {
@@ -219,7 +219,7 @@ const sanitizeInputs = ({ toolSlug, toolkitSlug, params }) => {
 
 // Use the reusable modifiers
 const result = await composio.tools.execute(
-  'GITHUB_GET_REPO',
+  'GITHUB_GET_A_REPOSITORY',
   {
     userId: 'default',
     arguments: {
@@ -363,7 +363,7 @@ const cacheAfterModifier = ({ toolSlug, toolkitSlug, result }) => {
 // Use with try/catch to handle the cache hit
 try {
   const result = await composio.tools.execute(
-    'GITHUB_GET_REPO',
+    'GITHUB_GET_A_REPOSITORY',
     {
       userId: 'default',
       arguments: {
@@ -472,7 +472,7 @@ const removeNulls = ({ toolSlug, toolkitSlug, result }) => {
 
 // Apply the pipeline
 const result = await composio.tools.execute(
-  'GITHUB_GET_REPO',
+  'GITHUB_GET_A_REPOSITORY',
   {
     userId: 'default',
     arguments: {

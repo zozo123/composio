@@ -223,7 +223,7 @@ session = await composio.sessions.create(
         # Only these Gmail tools will be available
         "gmail": {"enable": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"]},
         # Only issue-related GitHub tools
-        "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"]}
+        "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"]}
     }
 )
 ```
@@ -236,7 +236,7 @@ session = composio.sessions.create(
         # Only these Gmail tools will be available
         "gmail": {"enable": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"]},
         # Only issue-related GitHub tools
-        "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"]}
+        "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"]}
     }
 )
 ```
@@ -253,7 +253,7 @@ const session = await composio.create("user_123", {
     // Only these Gmail tools will be available
     gmail: { enable: ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"] },
     // Only issue-related GitHub tools
-    github: { enable: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"] }
+    github: { enable: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"] }
   }
 });
 ```
@@ -267,7 +267,7 @@ curl -X POST https://backend.composio.dev/api/v3.1/tool_router/session \
     "user_id": "user_123",
     "tools": {
       "gmail": {"enable": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"]},
-      "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"]}
+      "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"]}
     }
   }'
 ```
@@ -285,7 +285,7 @@ session = await composio.sessions.create(
     user_id="user_123",
     tools={
         "gmail": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"],
-        "github": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"]
+        "github": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"]
     }
 )
 ```
@@ -296,7 +296,7 @@ session = composio.sessions.create(
     user_id="user_123",
     tools={
         "gmail": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"],
-        "github": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"]
+        "github": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"]
     }
 )
 ```
@@ -311,7 +311,7 @@ const composio = new Composio({ apiKey: 'your_api_key' });
 const session = await composio.create("user_123", {
   tools: {
     gmail: ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"],
-    github: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"]
+    github: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"]
   }
 });
 ```
@@ -326,7 +326,7 @@ curl -X POST https://backend.composio.dev/api/v3.1/tool_router/session \
     "user_id": "user_123",
     "tools": {
       "gmail": {"enable": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"]},
-      "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_ISSUE"]}
+      "github": {"enable": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_GET_AN_ISSUE"]}
     }
   }'
 ```
@@ -344,9 +344,9 @@ session = await composio.sessions.create(
     user_id="user_123",
     tools={
         # All Slack tools except delete
-        "slack": {"disable": ["SLACK_DELETE_MESSAGE"]},
+        "slack": {"disable": ["SLACK_DELETES_A_MESSAGE_FROM_A_CHAT"]},
         # All GitHub tools except destructive ones
-        "github": {"disable": ["GITHUB_DELETE_REPO", "GITHUB_DELETE_BRANCH"]}
+        "github": {"disable": ["GITHUB_DELETE_A_REPOSITORY", "GITHUB_DELETE_A_REFERENCE"]}
     }
 )
 ```
@@ -357,9 +357,9 @@ session = composio.sessions.create(
     user_id="user_123",
     tools={
         # All Slack tools except delete
-        "slack": {"disable": ["SLACK_DELETE_MESSAGE"]},
+        "slack": {"disable": ["SLACK_DELETES_A_MESSAGE_FROM_A_CHAT"]},
         # All GitHub tools except destructive ones
-        "github": {"disable": ["GITHUB_DELETE_REPO", "GITHUB_DELETE_BRANCH"]}
+        "github": {"disable": ["GITHUB_DELETE_A_REPOSITORY", "GITHUB_DELETE_A_REFERENCE"]}
     }
 )
 ```
@@ -374,9 +374,9 @@ const composio = new Composio({ apiKey: 'your_api_key' });
 const session = await composio.create("user_123", {
   tools: {
     // All Slack tools except delete
-    slack: { disable: ["SLACK_DELETE_MESSAGE"] },
+    slack: { disable: ["SLACK_DELETES_A_MESSAGE_FROM_A_CHAT"] },
     // All GitHub tools except destructive ones
-    github: { disable: ["GITHUB_DELETE_REPO", "GITHUB_DELETE_BRANCH"] }
+    github: { disable: ["GITHUB_DELETE_A_REPOSITORY", "GITHUB_DELETE_A_REFERENCE"] }
   }
 });
 ```
@@ -389,8 +389,8 @@ curl -X POST https://backend.composio.dev/api/v3.1/tool_router/session \
   -d '{
     "user_id": "user_123",
     "tools": {
-      "slack": {"disable": ["SLACK_DELETE_MESSAGE"]},
-      "github": {"disable": ["GITHUB_DELETE_REPO", "GITHUB_DELETE_BRANCH"]}
+      "slack": {"disable": ["SLACK_DELETES_A_MESSAGE_FROM_A_CHAT"]},
+      "github": {"disable": ["GITHUB_DELETE_A_REPOSITORY", "GITHUB_DELETE_A_REFERENCE"]}
     }
   }'
 ```
