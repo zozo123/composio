@@ -179,6 +179,8 @@ console.log(result);
 
 Agentic frameworks automatically handle the tool execution loop. Composio provides support for frameworks like this by making sure the tools are formatted into the correct objects for the agentic framework to execute.
 
+This example uses `EXA_SEARCH`. [Connect Exa](/docs/tools-direct/authenticating-tools) for the user before running the agent.
+
 {/* code-example: no-api reason="OpenAI Agents framework integration; the agent loop runs in the SDK provider" */}
 <Tabs groupId="language" items={['Python', 'TypeScript']} persist>
   <Tab value="Python">
@@ -197,10 +199,10 @@ async def main():
 
     # Initialize Composio toolset
     async with AsyncComposio(provider=OpenAIAgentsProvider(), api_key="your_composio_api_key") as composio:
-        # Get all tools for the user
+        # Get the web search tool
         tools = await composio.tools.get(
             user_id=user_id,
-            toolkits=["COMPOSIO_SEARCH"],
+            tools=["EXA_SEARCH"],
         )
 
         # Create an agent with the tools
@@ -233,10 +235,10 @@ user_id = "user-k7334"
 # Initialize Composio toolset
 composio = Composio(provider=OpenAIAgentsProvider(), api_key="your_composio_api_key")
 
-# Get all tools for the user
+# Get the web search tool
 tools = composio.tools.get(
     user_id=user_id,
-    toolkits=["COMPOSIO_SEARCH"],
+    tools=["EXA_SEARCH"],
 )
 
 # Create an agent with the tools
@@ -274,9 +276,9 @@ const composio = new Composio({
   provider: new OpenAIAgentsProvider(),
 });
 
-// Get all tools for the user
+// Get the web search tool
 const tools = await composio.tools.get(userId, {
-  toolkits: ['COMPOSIO_SEARCH'],
+  tools: ['EXA_SEARCH'],
 });
 
 // Create an agent with the tools

@@ -197,7 +197,7 @@ async function main() {
 
   try {
     session = await composio.create(userId, {
-      toolkits: ['weathermap', 'gmail'],
+      toolkits: ['hackernews', 'gmail'],
       manageConnections: false,
       experimental: {
         localTools,
@@ -465,12 +465,12 @@ async function main() {
 
   // Remote tool still works alongside custom tools
   try {
-    const result = await session.execute('WEATHERMAP_WEATHER', { location: 'Tokyo' });
+    const result = await session.execute('HACKERNEWS_GET_TOP_STORIES', {});
 
     if (result.error) throw new Error(`Remote error: ${result.error}`);
 
     ok(
-      `Remote tool execution (WEATHERMAP_WEATHER) — keys: ${Object.keys(result.data ?? {}).join(', ')}`
+      `Remote tool execution (HACKERNEWS_GET_TOP_STORIES) — keys: ${Object.keys(result.data ?? {}).join(', ')}`
     );
   } catch (err) {
     fail('Remote tool execution', err);

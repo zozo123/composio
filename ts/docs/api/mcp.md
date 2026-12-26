@@ -27,27 +27,16 @@ const server = await composio.mcp.create('my-mcp-server', {
     {
       toolkit: 'slack',
       authConfigId: 'ac_12324343',
-      allowedTools: ['SLACK_SEND_MESSAGE'],
     },
   ],
+  allowedTools: ['SLACK_SEND_MESSAGE'],
 });
 
 // get an instance for a user
 const mcp = await server.generate(userId);
 
-// using the global api
-const mcp = await composio.mcp.generate(userId, server.id);
-
-/** mcp
- * {
- *   ...
- *   id: "serverid",
- *   url: "mcp-server.com/mcp",
- *   ...
- * }
- * /
-
-// use the mcp with your mcp-client
+// Or use composio.mcp.generate(userId, server.id).
+console.log(mcp.url);
 ```
 
 ## Methods
@@ -63,7 +52,7 @@ Creates a new MCP server configuration with specified toolkits and authenticatio
   - `toolkits` (Array): Array of toolkit configurations
     - `toolkit` (string, optional): Toolkit identifier (e.g., "github", "slack")
     - `authConfigId` (string, optional): Auth configuration ID
-    - `allowedTools` (string[], optional): Specific tools to enable
+  - `allowedTools` (string[], optional): Tool slugs to enable across the selected toolkits
   - `manuallyManageConnections` (boolean, optional): Whether to manually manage account connections (default: false)
 
 **Returns:** `Promise<MCPConfigCreateResponse>`
@@ -76,14 +65,13 @@ const server = await composio.mcp.create('personal-mcp-server', {
     {
       toolkit: 'github',
       authConfigId: 'ac_xyz',
-      allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES'],
     },
     {
       toolkit: 'slack',
       authConfigId: 'ac_abc',
-      allowedTools: ['SLACK_SEND_MESSAGE'],
     },
   ],
+  allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES', 'SLACK_SEND_MESSAGE'],
   manuallyManageConnections: false,
 });
 
@@ -165,6 +153,7 @@ Updates an existing MCP server configuration.
 - `config` (MCPUpdateParams): Update configuration parameters
   - `name` (string, optional): New server name
   - `toolkits` (Array, optional): Updated toolkit configurations
+  - `allowedTools` (string[], optional): Updated list of tool slugs
   - `manuallyManageConnections` (boolean, optional): Connection management setting
 
 **Returns:** `Promise<MCPItem>`
@@ -183,13 +172,17 @@ const serverWithNewTools = await composio.mcp.update('mcp_12345', {
     {
       toolkit: 'github',
       authConfigId: 'auth_abc123',
-      allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES'],
     },
     {
       toolkit: 'slack',
       authConfigId: 'auth_xyz789',
-      allowedTools: ['SLACK_SEND_MESSAGE', 'SLACK_LIST_ALL_CHANNELS'],
     },
+  ],
+  allowedTools: [
+    'GITHUB_CREATE_AN_ISSUE',
+    'GITHUB_LIST_REPOSITORIES',
+    'SLACK_SEND_MESSAGE',
+    'SLACK_LIST_ALL_CHANNELS',
   ],
 });
 
@@ -200,9 +193,9 @@ const fullyUpdatedServer = await composio.mcp.update('mcp_12345', {
     {
       toolkit: 'gmail',
       authConfigId: 'auth_gmail_prod',
-      allowedTools: ['GMAIL_SEND_EMAIL', 'GMAIL_FETCH_EMAILS'],
     },
   ],
+  allowedTools: ['GMAIL_SEND_EMAIL', 'GMAIL_FETCH_EMAILS'],
   manuallyManageConnections: false,
 });
 ```
@@ -349,16 +342,13 @@ Be specific about allowed tools to maintain security:
 
 ```typescript
 // Specific tools (recommended)
-{
-  toolkit: "github",
-  allowedTools: ["GITHUB_CREATE_AN_ISSUE", "GITHUB_LIST_REPOSITORIES"]
-}
+const limited = {
+  toolkits: ['github'],
+  allowedTools: ['GITHUB_CREATE_AN_ISSUE', 'GITHUB_LIST_REPOSITORIES'],
+};
 
-// Avoid allowing all tools unless necessary
-{
-  toolkit: "github"
-  // No allowedTools = all tools enabled
-}
+// Omitting allowedTools on creation enables all tools.
+const unrestricted = { toolkits: ['github'] };
 ```
 
 ### 3. Connection Management

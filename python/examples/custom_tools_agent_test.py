@@ -134,7 +134,7 @@ async def run_test(prompt, test_name):
 
     session = composio.create(
         user_id="default",
-        toolkits=["gmail", "weathermap"],
+        toolkits=["gmail"],
         manage_connections=True,
         experimental={
             "local_tools": [get_user, greet, create_draft],

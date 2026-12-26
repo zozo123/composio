@@ -137,7 +137,7 @@ async def example(composio: AsyncComposio):
 
 ## MCP.create
 
-<!-- sync-sha256: 912f3db9b39b55e135693eb1c73b51cfa0f6b075d6bb760fa1e8adf47e5df9b5 -->
+<!-- sync-sha256: 879ebce2346f62456b8045bea5760e1fa1ac0888211c1ab008748966fea6e770 -->
 
 ```python
 from composio import AsyncComposio
@@ -164,14 +164,14 @@ async def example(composio: AsyncComposio):
     # Using simple toolkit names (most common usage)
     server = await composio.mcp.create(
         'simple-mcp-server',
-        toolkits=['composio_search', 'text_to_pdf'],
-        allowed_tools=['COMPOSIO_SEARCH_DUCK_DUCK_GO_SEARCH', 'TEXT_TO_PDF_CONVERT_TEXT_TO_PDF']
+        toolkits=['hackernews'],
+        allowed_tools=['HACKERNEWS_SEARCH_POSTS', 'HACKERNEWS_GET_TOP_STORIES']
     )
 
     # Using all tools from toolkits (default behavior)
     server = await composio.mcp.create(
         'all-tools-server',
-        toolkits=['composio_search', 'text_to_pdf']
+        toolkits=['hackernews']
         # allowed_tools=None means all tools from these toolkits
     )
 

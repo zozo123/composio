@@ -468,7 +468,7 @@ console.log(result.data); // { preferences: { ... } }
 console.log(result.error); // null on success
 
 // Remote Composio tool — same API
-const weather = await session.execute('WEATHERMAP_WEATHER', { location: 'Tokyo' });
+const emails = await session.execute('GMAIL_FETCH_EMAILS', { max_results: 5 });
 ```
 
 ### `search()`

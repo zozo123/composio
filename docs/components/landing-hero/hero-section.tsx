@@ -74,7 +74,7 @@ const EXAMPLES: Example[] = [
 			// 1
 			{ type: "tool", name: "COMPOSIO SEARCH TOOLS" },
 			// 2
-			{ type: "tool", name: "COMPOSIO WORKBENCH" },
+			{ type: "tool", name: "COMPOSIO REMOTE WORKBENCH" },
 			// 3
 			{
 				type: "assistant",
@@ -126,12 +126,12 @@ const EXAMPLES: Example[] = [
 		sandboxInstances: [
 			{
 				task: "Fetch & process messages",
-				code: "channels = run_composio_tool(\n  'SLACK_LIST_ALL_CHANNELS'\n)\nfor ch in channels:\n  msgs = run_composio_tool(\n    'SLACK_FETCH_CONVERSATION_HISTORY',\n    channel=ch['id'],\n    limit=500\n  )\n  smart_file_extract(msgs,\n    out=f'/tmp/{ch[\"name\"]}.json'\n  )",
+				code: "channels, err = run_composio_tool(\n  'SLACK_LIST_ALL_CHANNELS', {}\n)\nif err: raise RuntimeError(err)\nfrom time import time\nsince = str(time() - 48 * 3600)\nall_msgs = []\nfor ch in channels['data']['channels']:\n  msgs, err = run_composio_tool(\n    'SLACK_FETCH_CONVERSATION_HISTORY',\n    {'channel': ch['id'], 'oldest': since}\n  )\n  if not err:\n    all_msgs.extend(msgs['data']['messages'])",
 				result: "2,480 msgs across 12 channels",
 			},
 			{
 				task: "Classify & summarize",
-				code: "files = glob('/tmp/*.json')\nall_msgs = []\nfor f in files:\n  all_msgs += json.load(open(f))\n\nranked = invoke_llm(\n  f'Classify {len(all_msgs)} messages'\n  ' by urgency: P0, P1, P2'\n)\nsummary = invoke_llm(\n  f'Summarize the {len(ranked[\"P0\"])}'\n  ' critical items concisely'\n)",
+				code: "summary, err = invoke_llm(\n  'Rank by urgency and summarize '\n  f'the critical messages: {all_msgs}'\n)\nif err: raise RuntimeError(err)",
 				result: "3 critical, 12 important → 1.2k chars",
 			},
 		],
@@ -139,7 +139,7 @@ const EXAMPLES: Example[] = [
 			tool: "SLACK_SEND_MESSAGE",
 			params: [
 				{ key: "channel", value: "#daily-digest" },
-				{ key: "text", value: "summary (1,240 chars)" },
+				{ key: "markdown_text", value: "summary (1,240 chars)" },
 			],
 			status: "200 OK · message sent",
 		},
@@ -184,7 +184,7 @@ const EXAMPLES: Example[] = [
 			// 1
 			{ type: "tool", name: "COMPOSIO SEARCH TOOLS" },
 			// 2
-			{ type: "tool", name: "COMPOSIO WORKBENCH" },
+			{ type: "tool", name: "COMPOSIO REMOTE WORKBENCH" },
 			// 3
 			{
 				type: "assistant",
@@ -205,7 +205,7 @@ const EXAMPLES: Example[] = [
 			query: "export figma assets and upload to drive",
 			tools: [
 				{
-					name: "FIGMA_GET_FILE_NODES",
+					name: "FIGMA_GET_FILE_JSON",
 					description: "Get nodes from a Figma file",
 					appSlug: "figma",
 					highlighted: true,
@@ -230,18 +230,18 @@ const EXAMPLES: Example[] = [
 			],
 			pitfalls: [
 				"Figma API rate limit: 30 req/min",
-				"Max 10MB per file upload",
+				"Max 5MB per file upload",
 			],
 		},
 		sandboxInstances: [
 			{
 				task: "Export Figma assets",
-				code: "nodes = run_composio_tool(\n  'FIGMA_GET_FILE_NODES',\n  file_key=file_key\n)\nsvgs = []\nfor batch in chunks(nodes, 50):\n  result = run_composio_tool(\n    'FIGMA_RENDER_IMAGES_OF_FILE_NODES',\n    file_key=file_key,\n    ids=','.join(n['id'] for n in batch),\n    format='svg'\n  )\n  svgs.extend(result['files'])",
+				code: "svg_urls = {}\nfor i in range(0, len(node_ids), 50):\n  batch = node_ids[i:i+50]\n  result, err = run_composio_tool(\n    'FIGMA_RENDER_IMAGES_OF_FILE_NODES',\n    {'file_key': file_key,\n     'ids': ','.join(batch),\n     'format': 'svg'}\n  )\n  if err: raise RuntimeError(err)\n  svg_urls.update(result['data']['images'])",
 				result: "250 SVGs exported",
 			},
 			{
 				task: "Upload to Drive",
-				code: "folder = run_composio_tool(\n  'GOOGLEDRIVE_CREATE_FOLDER',\n  name='assets/icons'\n)\nfor i, svg in enumerate(svgs):\n  upload_local_file(\n    svg,\n    destination=f'{folder}/{i}.svg'\n  )\n  if i % 50 == 0:\n    print(f'{i}/250 uploaded')",
+				code: "folder, err = run_composio_tool(\n  'GOOGLEDRIVE_CREATE_FOLDER',\n  {'name': 'icons', 'parent_id': 'assets'}\n)\nif err: raise RuntimeError(err)\nfrom urllib.request import urlretrieve\nfor i, url in enumerate(svg_urls.values()):\n  if not url: continue\n  name = f'{i}.svg'\n  path, _ = urlretrieve(url, f'/tmp/{name}')\n  staged, err = upload_local_file(path)\n  if err: raise RuntimeError(err)\n  svg = {'s3key': staged['s3key'],\n         'name': name, 'mimetype': 'image/svg+xml'}\n  result, err = run_composio_tool(\n    'GOOGLEDRIVE_UPLOAD_FILE',\n    {'file_to_upload': svg,\n     'folder_to_upload_to': folder['data']['id']}\n  )\n  if err: raise RuntimeError(err)",
 				result: "250/250 uploaded to Drive",
 			},
 		],
@@ -296,7 +296,7 @@ const EXAMPLES: Example[] = [
 			// 1
 			{ type: "tool", name: "COMPOSIO SEARCH TOOLS" },
 			// 2
-			{ type: "tool", name: "COMPOSIO WORKBENCH" },
+			{ type: "tool", name: "COMPOSIO REMOTE WORKBENCH" },
 			// 3
 			{
 				type: "assistant",
@@ -349,12 +349,12 @@ const EXAMPLES: Example[] = [
 		sandboxInstances: [
 			{
 				task: "Fetch & classify errors",
-				code: "issues = run_composio_tool(\n  'SENTRY_RETRIEVE_PROJECT_ISSUES_LIST',\n  organization_id_or_slug='acme',\n  project_id_or_slug='api-prod',\n  query='is:unresolved'\n)\nfor issue in issues:\n  issue['trace'] = run_composio_tool(\n    'SENTRY_FETCH_ISSUE_EVENT_BY_ID',\n    organization_id_or_slug='acme',\n    issue_id=issue['id'],\n    event_id='latest'\n  )\nranked = invoke_llm(\n  f'Classify these {len(issues)} errors.'\n  ' Return P0/P1/P2 with reasoning.'\n)",
+				code: "issues, err = run_composio_tool(\n  'SENTRY_RETRIEVE_PROJECT_ISSUES_LIST',\n  {'organization_id_or_slug': 'acme',\n   'project_id_or_slug': 'api-prod',\n   'query': 'is:unresolved'}\n)\nif err: raise RuntimeError(err)\nranked, err = invoke_llm(\n  'Group issues by P0/P1/P2 as JSON arrays '\n  f'with id and title: {issues[\"data\"]}'\n)\nif err: raise RuntimeError(err)",
 				result: "47 errors → 5 P0, 12 P1, 30 P2",
 			},
 			{
 				task: "Create Linear issues",
-				code: "p0s = ranked['P0']\nfor error in p0s:\n  issue = run_composio_tool(\n    'LINEAR_CREATE_LINEAR_ISSUE',\n    title=error['title'],\n    team_id=team_id,\n    priority=1,\n    description=error['trace']\n  )\n  upload_local_file(\n    error['stacktrace'],\n    issue_id=issue['id']\n  )",
+				code: "import json\nfor error in json.loads(ranked)['P0']:\n  event, err = run_composio_tool(\n    'SENTRY_FETCH_ISSUE_EVENT_BY_ID',\n    {'organization_id_or_slug': 'acme',\n     'issue_id': error['id'], 'event_id': 'latest'}\n  )\n  if err: raise RuntimeError(err)\n  issue, err = run_composio_tool(\n    'LINEAR_CREATE_LINEAR_ISSUE',\n    {'title': error['title'], 'team_id': team_id,\n     'priority': 1, 'description': str(event['data'])}\n  )\n  if err: raise RuntimeError(err)",
 				result: "5 issues created: LIN-482 → LIN-486",
 			},
 		],
@@ -1873,7 +1873,7 @@ function SandboxCard({
 			{/* Header */}
 			<div className="mb-2 flex items-center justify-between">
 				<div className="text-[10px] text-fd-foreground/30 uppercase tracking-wider">
-					composio_workbench
+					COMPOSIO_REMOTE_WORKBENCH
 				</div>
 				<div className="flex items-center gap-1.5 text-[9px] text-fd-foreground/20">
 					<span
@@ -1965,20 +1965,20 @@ function SandboxCard({
 									{isActive
 										? inst.code
 										: i === 0
-											? `data = run_composio_tool(
+											? `data, err = run_composio_tool(
   'NOTION_QUERY_DATABASE',
-  database_id=tasks_db_id
+  {'database_id': tasks_db_id}
 )
-results = invoke_llm(
-  f'Summarize {len(data)} items'
-)`
-											: `pages = run_composio_tool(
+if not err:
+  summary, err = invoke_llm(
+    f'Summarize: {data}'
+  )`
+											: `pages, err = run_composio_tool(
   'NOTION_FETCH_DATA',
-  fetch_type='pages',
-  page_size=50
+  {'fetch_type': 'pages', 'page_size': 50}
 )
-for p in pages:
-  proxy_execute(p['url'])
+if not err:
+  print(pages['data'])
 `}
 								</pre>
 							</div>

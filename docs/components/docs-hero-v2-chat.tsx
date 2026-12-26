@@ -76,7 +76,7 @@ function findLastToolIdx(timeline: Frame[], currentIdx: number): number | null {
 const ACTIVE_TOOL_LABELS: Record<ActiveTool['kind'], string> = {
   search: 'COMPOSIO_SEARCH_TOOLS',
   execute: 'COMPOSIO_EXECUTE_TOOL',
-  workbench: 'COMPOSIO_WORKBENCH',
+  workbench: 'COMPOSIO_REMOTE_WORKBENCH',
 };
 
 const EXAMPLES: Example[] = [
@@ -102,7 +102,7 @@ const EXAMPLES: Example[] = [
           'Summarize my Slack from the last 48 hours and send a digest to #daily-digest.',
       },
       { type: 'tool', name: 'COMPOSIO SEARCH TOOLS' },
-      { type: 'tool', name: 'COMPOSIO WORKBENCH' },
+      { type: 'tool', name: 'COMPOSIO REMOTE WORKBENCH' },
       { type: 'tool', name: 'COMPOSIO EXECUTE TOOL' },
       {
         type: 'assistant',
@@ -135,14 +135,17 @@ const EXAMPLES: Example[] = [
       {
         kind: 'workbench',
         task: 'Classify & summarize',
-        code: `files = glob('/tmp/*.json')
+        code: `import json
+from glob import glob
+
+files = glob('/tmp/*.json')
 all_msgs = []
 for f in files:
   all_msgs += json.load(open(f))
 
-ranked = invoke_llm(
-  f'Classify {len(all_msgs)} messages'
-  ' by urgency: P0, P1, P2'
+summary, err = invoke_llm(
+  'Summarize by urgency (P0, P1, P2): '
+  f'{all_msgs}'
 )`,
         result: '3 critical, 12 important',
       },
@@ -153,7 +156,7 @@ ranked = invoke_llm(
         toolkitSlug: 'slack',
         params: [
           { key: 'channel', value: '#daily-digest' },
-          { key: 'text', value: 'summary (1,240 chars)' },
+          { key: 'markdown_text', value: 'summary (1,240 chars)' },
         ],
         status: '200 OK · message sent',
       },
@@ -189,7 +192,7 @@ ranked = invoke_llm(
           'Download all 250 SVGs from our Figma file and upload them to Google Drive.',
       },
       { type: 'tool', name: 'COMPOSIO SEARCH TOOLS' },
-      { type: 'tool', name: 'COMPOSIO WORKBENCH' },
+      { type: 'tool', name: 'COMPOSIO REMOTE WORKBENCH' },
       {
         type: 'assistant',
         content:
@@ -203,7 +206,7 @@ ranked = invoke_llm(
         tools: [
           {
             slug: 'figma',
-            name: 'FIGMA_GET_FILE_NODES',
+            name: 'FIGMA_GET_FILE_JSON',
             description: 'Get nodes from a Figma file',
           },
           {
@@ -221,18 +224,17 @@ ranked = invoke_llm(
       {
         kind: 'workbench',
         task: 'Export Figma assets',
-        code: `nodes = run_composio_tool(
-  'FIGMA_GET_FILE_NODES',
-  file_key=file_key,
-)
-svgs = []
-for batch in chunks(nodes, 50):
-  result = run_composio_tool(
+        code: `svg_urls = {}
+for i in range(0, len(node_ids), 50):
+  batch = node_ids[i:i+50]
+  result, err = run_composio_tool(
     'FIGMA_RENDER_IMAGES_OF_FILE_NODES',
-    file_key=file_key,
-    ids=','.join(n['id'] for n in batch),
-    format='svg',
-  )`,
+    {'file_key': file_key,
+     'ids': ','.join(batch),
+     'format': 'svg'}
+  )
+  if err: raise RuntimeError(err)
+  svg_urls.update(result['data']['images'])`,
         result: '250 SVGs exported',
       },
     ],

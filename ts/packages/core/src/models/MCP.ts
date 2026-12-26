@@ -338,7 +338,7 @@ export class MCP {
    * @param {Array} [config.toolkits] - Updated toolkit configurations
    * @param {string} [config.toolkits[].toolkit] - Toolkit identifier (e.g., "github", "slack")
    * @param {string} [config.toolkits[].authConfigId] - Auth configuration ID for the toolkit
-   * @param {string[]} [config.toolkits[].allowedTools] - Specific tools to enable for this toolkit
+   * @param {string[]} [config.allowedTools] - Tool slugs to enable across the selected toolkits
    * @param {boolean} [config.manuallyManageConnections] - Whether to manually manage account connections
    * @returns {Promise<MCPItem>} Updated MCP server configuration with all details
    *

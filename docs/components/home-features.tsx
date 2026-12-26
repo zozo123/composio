@@ -31,7 +31,7 @@ const TRIGGER_FEED: { app: string; event: string }[] = [
 // where this card links. Keep the mock on that real surface so a reader who
 // copies it lands on something that exists.
 const SANDBOX_CODE = `issues, err = run_composio_tool("LINEAR_LIST_LINEAR_ISSUES", {})
-summary = invoke_llm(f"Summarize: {issues}")
+summary, err = invoke_llm(f"Summarize: {issues}")
 run_composio_tool("SLACK_SEND_MESSAGE", {"channel": "general", "markdown_text": summary})`;
 
 export function HomeFeatures() {

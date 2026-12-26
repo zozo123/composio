@@ -1,9 +1,9 @@
 /**
- * Check that every tool or trigger slug named in the docs (site and SDK), skills and examples
- * exists in the toolkit catalog (public/data/toolkits.json + meta-tools.json).
+ * Check that tool and trigger slugs in the docs (site and SDK), skills and examples
+ * exist in the toolkit catalog (public/data/toolkits.json + meta-tools.json).
  *
- * Only names that start with a catalog toolkit are checked, so slugs of local
- * tools (LOCAL_*) and of toolkits missing from the catalog are not.
+ * Check uppercase names with a catalog or known legacy prefix. Skip local
+ * tools (LOCAL_*), unrelated constants and unknown toolkit prefixes.
  *
  * Usage (from docs/): bun run check:tool-slugs
  * Exit codes: 0 all slugs exist, 1 unknown slugs found, 2 the check could not run.
@@ -22,6 +22,7 @@ export const ROOTS = [
   'docs/content/docs',
   'docs/content/examples',
   'docs/content/reference/sdk-reference',
+  'docs/content/toolkits',
   'docs/components',
   'docs/agent-guidance',
   'skills',
@@ -36,12 +37,8 @@ export const ROOTS = [
 // Lists retired slugs on purpose.
 const SKIP_FILES = new Set(['docs/content/docs/migration-guide/triggers-v1-to-v2.mdx']);
 
-// Names that look like tools but cannot be checked against the catalog.
-const IGNORED_NAMES = new Set([
-  // The composio_search toolkit is not in the public catalog.
-  'COMPOSIO_SEARCH',
-  'COMPOSIO_SEARCH_DUCK_DUCK_GO_SEARCH',
-]);
+// Retired toolkits and aliases used in older examples have no catalog entry.
+const LEGACY_PREFIXES = new Set(['CALENDAR', 'GDRIVE', 'TEXT_TO_PDF', 'WEATHERMAP']);
 
 // A name that starts with one of these after the toolkit is always treated as a tool.
 const ACTION =
@@ -85,15 +82,18 @@ export function loadCatalog(): Catalog {
 /** The longest toolkit slug that prefixes `name`, so GITHUB_MCP_X belongs to GITHUB_MCP. */
 function toolkitOf(name: string, catalog: Catalog): string | undefined {
   for (let end = name.lastIndexOf('_'); end > 0; end = name.lastIndexOf('_', end - 1)) {
-    if (catalog.has(name.slice(0, end))) return name.slice(0, end);
+    const prefix = name.slice(0, end);
+    if (catalog.has(prefix) || LEGACY_PREFIXES.has(prefix)) return prefix;
   }
   return undefined;
 }
 
 function isConstant(toolkit: string, rest: string): boolean {
   if (ACTION.test(rest)) return false;
-  // COMPOSIO_* is mostly environment variables. One word (GITHUB_SHA) names no action.
-  return toolkit === 'COMPOSIO' || !rest.includes('_') || CONSTANT_ENDING.test(`_${rest}`);
+  if (CONSTANT_ENDING.test(`_${rest}`)) return true;
+  // Most COMPOSIO_* names are settings, but these also introduce meta tools.
+  if (toolkit === 'COMPOSIO') return !/^(?:MULTI|PROXY|REMOTE|WORKBENCH)(?:_|$)/.test(rest);
+  return !rest.includes('_') && !LEGACY_PREFIXES.has(toolkit);
 }
 
 function bigrams(text: string): Set<string> {
@@ -117,7 +117,7 @@ function suggest(slug: string, toolkit: string, catalog: Catalog): string[] {
 export function findUnknownSlugs(source: string, file: string, catalog: Catalog): Finding[] {
   return source.split('\n').flatMap((text, index) =>
     [...text.matchAll(NAME)].flatMap(([slug]) => {
-      if (catalog.has(slug) || IGNORED_NAMES.has(slug)) return [];
+      if (catalog.has(slug)) return [];
       const toolkit = toolkitOf(slug, catalog);
       if (!toolkit || catalog.get(toolkit)?.has(slug)) return [];
       if (isConstant(toolkit, slug.slice(toolkit.length + 1))) return [];
@@ -170,16 +170,13 @@ function main(): void {
   const files = listFiles();
   const findings = checkFiles(files, loadCatalog());
   if (findings.length === 0) {
-    console.log(`Checked ${files.length} files: every tool and trigger slug is in the catalog.`);
+    console.log(`Checked ${files.length} files: no unknown tool or trigger slugs found.`);
     return;
   }
   const count = new Set(findings.map(finding => finding.slug)).size;
   console.error(formatFindings(findings));
   console.error(
     `\n${count} unknown slugs in ${findings.length} places (${files.length} files checked).`
-  );
-  console.error(
-    'If a name is not a tool, add it to IGNORED_NAMES in scripts/check-doc-tool-slugs.ts.'
   );
   process.exitCode = 1;
 }

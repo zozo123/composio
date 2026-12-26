@@ -199,14 +199,14 @@ class MCP(Resource):
             # Using simple toolkit names (most common usage)
             server = composio.mcp.create(
                 'simple-mcp-server',
-                toolkits=['composio_search', 'text_to_pdf'],
-                allowed_tools=['COMPOSIO_SEARCH_DUCK_DUCK_GO_SEARCH', 'TEXT_TO_PDF_CONVERT_TEXT_TO_PDF']
+                toolkits=['hackernews'],
+                allowed_tools=['HACKERNEWS_SEARCH_POSTS', 'HACKERNEWS_GET_TOP_STORIES']
             )
 
             # Using all tools from toolkits (default behavior)
             server = composio.mcp.create(
                 'all-tools-server',
-                toolkits=['composio_search', 'text_to_pdf']
+                toolkits=['hackernews']
                 # allowed_tools=None means all tools from these toolkits
             )
 

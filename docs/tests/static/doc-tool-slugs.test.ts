@@ -29,8 +29,22 @@ describe('docs tool slugs', () => {
     const slugs = [
       'LINEAR_ISSUE_ASSIGNED',
       'COMPOSIO_SEARCH_TOOL',
+      'COMPOSIO_WORKBENCH',
+      'COMPOSIO_MULTI_EXECUTE_TOOLS',
       'SLACK_GET_CHANNEL',
       'GMAIL_SEARCH',
+    ];
+    expect(unknown(slugs.join(' '))).toEqual(slugs);
+  });
+
+  test('reports retired toolkits and old aliases even without a catalog prefix', () => {
+    const slugs = [
+      'COMPOSIO_SEARCH',
+      'COMPOSIO_SEARCH_DUCK_DUCK_GO_SEARCH',
+      'TEXT_TO_PDF_CONVERT_TEXT_TO_PDF',
+      'WEATHERMAP_WEATHER',
+      'GDRIVE_CREATE_FOLDER',
+      'CALENDAR_LIST_EVENTS',
     ];
     expect(unknown(slugs.join(' '))).toEqual(slugs);
   });
@@ -39,6 +53,7 @@ describe('docs tool slugs', () => {
     expect(
       unknown(
         'GITHUB_CREATE_AN_ISSUE LINEAR_PUBLIC_TEAM_ISSUE_PROPERTIES_UPDATED COMPOSIO_SEARCH_TOOLS ' +
+          'COMPOSIO_REMOTE_WORKBENCH COMPOSIO_MULTI_EXECUTE_TOOL COMPOSIO_PROXY_EXECUTE ' +
           'NOTION_MCP_NOTION_CREATE_PAGES BEATRA_MCP_BEATRA.VIDEOS.EDIT BROWSER_USE'
       )
     ).toEqual([]);
@@ -48,7 +63,8 @@ describe('docs tool slugs', () => {
     expect(
       unknown(
         'GITHUB_CLIENT_ID SLACK_SIGNING_SECRET SLACK_CONNECTION_ID SLACK_CHANNEL OPENAI_MODEL GITHUB_SHA ' +
-          'COMPOSIO_DISABLE_TELEMETRY COMPOSIO_SEARCH GITHUB_ GITHUB_GET_${name} LOCAL_GET_USER MAX_RETRIES'
+          'CALENDAR_ID GDRIVE_TOKEN COMPOSIO_REMOTE_URL COMPOSIO_DISABLE_TELEMETRY COMPOSIO_API_KEY ' +
+          'GITHUB_ GITHUB_GET_${name} LOCAL_GET_USER MAX_RETRIES'
       )
     ).toEqual([]);
   });

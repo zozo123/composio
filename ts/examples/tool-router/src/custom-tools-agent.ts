@@ -206,7 +206,7 @@ const existingSessionId = process.env.COMPOSIO_SESSION_ID;
 const session = existingSessionId
   ? await composio.use(existingSessionId, { localTools, localToolkits })
   : await composio.create('custom-tools-agent-user', {
-      toolkits: ['weathermap', 'gmail'],
+      toolkits: ['hackernews', 'gmail'],
       manageConnections: false,
       experimental: {
         localTools,
@@ -255,7 +255,7 @@ agent.on('agent_tool_end', (_ctx, tool, result: unknown) => {
 const prompt = `Do the following tasks:
 1. Get user-1's profile details and list their API keys
 2. Promote user-3 (Carol) to developer role and reactivate her account (she was suspended by mistake)
-3. Get the current weather in Tokyo`;
+3. Get the top story IDs on Hacker News`;
 
 console.log(`User: ${prompt}\n`);
 const result = await run(agent, prompt);
